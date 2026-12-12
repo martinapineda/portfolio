@@ -1,6 +1,6 @@
 # Portfolio · Sistemas
 
-Portfolio personal hecho con **React + Vite**, publicado en **GitHub Pages** con GitHub Actions.
+Portfolio personal hecho con **React + Vite**, publicado en **Vercel**.
 
 ## Comandos
 
@@ -22,7 +22,7 @@ El CV es `public/assets/cv.pdf`. Reemplazalo por el tuyo y poné `cvIsTemplate: 
 
 ## Publicación
 
-Cada push a `main` ejecuta `.github/workflows/deploy.yml`: corre los tests, compila y publica en GitHub Pages. En el repositorio, **Settings → Pages → Source** debe estar en **GitHub Actions**.
+Vercel está conectado al repositorio de GitHub: cada push a `main` compila (`npm run build`) y publica `dist/`. Vercel detecta Vite solo, sin configuración extra.
 
 El formulario de contacto no tiene backend: con `profile.email` completo abre el cliente de correo del visitante; sin email, copia el mensaje.
 
