@@ -30,7 +30,7 @@ const art = {
   simulation: (
     <div className="simulation-graph">
       <p>EXPLORACIÓN DE ESCENARIOS</p>
-      <svg viewBox="0 0 165 95" fill="none"><path d="M10 5v75h150M10 25h150M10 50h150" stroke="#655d46" strokeWidth=".5" /><path d="m10 70 25-5 23-17 23 7 25-18 24-4 25-19" stroke="#d7c295" strokeWidth="1.6" /><path d="m10 69 25-15 23 5 23-20 25 8 24-20 25 5" stroke="#858b68" strokeWidth="1.3" strokeDasharray="3 3" /><circle cx="106" cy="37" r="3" fill="#d7c295" /></svg>
+      <svg viewBox="0 0 165 95" fill="none"><path d="M10 5v75h150M10 25h150M10 50h150" stroke="#446067" strokeWidth=".5" /><path d="m10 70 25-5 23-17 23 7 25-18 24-4 25-19" stroke="#90cddc" strokeWidth="1.6" /><path d="m10 69 25-15 23 5 23-20 25 8 24-20 25 5" stroke="#54769f" strokeWidth="1.3" strokeDasharray="3 3" /><circle cx="106" cy="37" r="3" fill="#90cddc" /></svg>
       <div className="graph-legend"><span>Escenario A</span><span>Escenario B</span></div>
       <span className="simulation-badge">¿Qué pasaría si…?</span>
     </div>

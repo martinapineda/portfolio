@@ -2,10 +2,10 @@
 // No agregues niveles, resultados o responsabilidades que no puedas respaldar.
 export default {
   profile: {
-    name: "[Tu nombre]",
+    name: "Martina Pineda",
     institution: "[Nombre de la institución]",
     educationStart: "[Año de inicio]",
-    email: "", // Ejemplo de formato: nombre@dominio.com
+    email: "martii.pineda@gmail.com",
     linkedin: "", // URL completa de tu perfil real.
     github: "", // URL completa de tu perfil real.
     cvUrl: "./assets/cv.pdf", // Reemplazá el PDF de ejemplo por tu CV real.

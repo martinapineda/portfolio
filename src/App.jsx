@@ -3,6 +3,7 @@ import data from './data.js';
 import Icon from './Icon.jsx';
 import Projects from './Projects.jsx';
 import Contact from './Contact.jsx';
+import Starfield from './Starfield.jsx';
 import { safeURL } from './utils.js';
 
 const { profile } = data;
@@ -65,6 +66,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero section-anchor" id="inicio" aria-labelledby="hero-title">
+      <div className="planet" aria-hidden="true"><span className="planet-body"></span><span className="planet-ring"></span><span className="moon-orbit"><span className="moon"></span></span></div>
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot"></span> PERSONAS. PROCESOS. TECNOLOGÍA.</p>
@@ -176,13 +178,21 @@ export default function App() {
       document.querySelector('meta[property="og:title"]').content = document.title;
     }
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
-    document.querySelectorAll('.about-grid,.skills-grid,.education-grid,.contact-grid').forEach((element) => { element.classList.add('reveal-ready'); observer.observe(element); });
-    return () => observer.disconnect();
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { const { target } = entry; target.classList.add('visible'); observer.unobserve(target); setTimeout(() => { target.style.transitionDelay = ''; }, 1500); } }), { threshold: 0.12 });
+    // Los elementos hermanos entran escalonados.
+    document.querySelectorAll('.section-kicker,.section-heading,.project-card,.about-statement,.about-copy,.skill-card,.skills-bottom,.education-grid > div,.timeline-item,.contact-copy,.contact-form').forEach((element) => {
+      element.classList.add('reveal-ready');
+      element.style.transitionDelay = `${[...element.parentElement.children].indexOf(element) * 110}ms`;
+      observer.observe(element);
+    });
+    const parallax = () => document.documentElement.style.setProperty('--scroll', window.scrollY);
+    window.addEventListener('scroll', parallax, { passive: true });
+    return () => { observer.disconnect(); window.removeEventListener('scroll', parallax); };
   }, []);
 
   return (
     <>
+      <Starfield />
       <a className="skip-link" href="#contenido">Ir al contenido</a>
       <Header />
       <main id="contenido">
