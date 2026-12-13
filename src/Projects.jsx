@@ -32,7 +32,7 @@ export default function Projects() {
         </div>
         <div className="projects-grid">
           {visible.map((project) => (
-            <article key={project.id} className="project-card">
+            <article key={project.id} className={`project-card cat-${project.category}`}>
               <div className="project-body">
                 <div className="project-meta"><span className="project-category">{project.categoryLabel}</span></div>
                 <h3>{project.title}</h3>

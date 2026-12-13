@@ -87,8 +87,8 @@ body{position:relative}
 @media(max-width:640px){.flow-steps{--step:56px;--link:38px;padding:22px 16px 18px}.flow-step{font-size:14px;gap:12px}.step-marker{width:36px;height:36px}.flow-rail{left:44px;top:calc(22px + var(--step) / 2)}.flow-link{padding-left:60px}.step-people{margin-left:14px}}
 @media(prefers-reduced-motion:reduce){.flow-traveler{display:none}}
 
-/* Tarjetas de proyectos: solo texto, todas del mismo tamaño (el de la más alta) */
-.projects-grid{grid-auto-rows:1fr}
+/* Tarjetas de proyectos: solo texto. En pantallas anchas, una fila por categoría (3 prototipos, 2 facultativos),
+   así las de cada fila miden igual sin sobrar espacio. */
 .project-card{display:flex}
 .project-card .project-body{padding:28px 26px;width:100%;display:flex;flex-direction:column}
 .project-card .project-body>p{flex:1}
@@ -97,3 +97,5 @@ body{position:relative}
 .project-open.is-pending .pending-pill{margin-left:auto}
 .project-card .project-body{flex:1}
 @media(min-width:641px){.projects-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.projects-grid{grid-template-columns:repeat(6,1fr)}.project-card{grid-column:span 3}.project-card.cat-prototipos{grid-column:span 2}}
+@media(min-width:641px) and (max-width:999px){.project-card.cat-facultad{grid-column:1/-1}}
