@@ -6,8 +6,8 @@ export default {
     institution: "Universidad Tecnológica Nacional — Villa María",
     educationStart: "2023",
     email: "martii.pineda@gmail.com",
-    linkedin: "", // URL completa de tu perfil real.
-    github: "", // URL completa de tu perfil real.
+    linkedin: "https://www.linkedin.com/in/martina-pineda-8218a63b9/",
+    github: "https://github.com/martinapineda",
     cvUrl: "./assets/cv.pdf", // Reemplazá el PDF de ejemplo por tu CV real.
     cvIsTemplate: true,
   },
