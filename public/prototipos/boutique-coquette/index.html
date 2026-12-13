@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleu ♡ bijouterie — catálogo</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Italianno&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. IDENTIDADES (todo lo que cambia entre propuestas vive acá) ============ */
+:root{--f-body:"Jost",system-ui,sans-serif;--radius:18px;--ease:cubic-bezier(.22,.61,.36,1)}
+[data-theme="burgundy"]{ /* A · Bordó romántico */
+  --bg:#fbf5ef; --bg2:#f3e6dc; --band:#7a1f33; --band-ink:#fbeee6;
+  --ink:#4a1420; --muted:#8d5d63; --accent:#7a1f33; --title:#5a1226; --accent2:#c9848f; --soft:#efd5d3;
+  --metal:#c8a27a; --line:#e3c7c2; --card:#fffaf6; --btn:#7a1f33; --btn-ink:#fff6f1;
+  --f-display:"Playfair Display",Georgia,serif; --f-script:"Pinyon Script",cursive;
+  --orn:"❀"; --orn2:"♡";
+  --pattern:radial-gradient(circle at 1px 1px,rgba(122,31,51,.10) 1px,transparent 1.5px) 0 0/22px 22px;
+  --shadow:0 18px 40px -22px rgba(122,31,51,.45);
+}
+[data-theme="blue"]{ /* B · Celeste coquette */
+  --bg:#fbfdff; --bg2:#e8f2fb; --band:#cfe3f5; --band-ink:#3d5878;
+  --ink:#3d5878; --muted:#7690ad; --accent:#6d97c4; --accent2:#e8b4bc; --soft:#dbeaf7;
+  --metal:#b7c0cb; --line:#d3e3f2; --card:#fff; --btn:#557fae; --btn-ink:#fff;
+  --f-display:"Cormorant Garamond",Georgia,serif; --f-script:"Great Vibes",cursive;
+  --orn:"✧"; --orn2:"⋆";
+  --pattern:radial-gradient(circle,rgba(143,184,222,.28) 1.4px,transparent 2px) 0 0/26px 26px,
+            radial-gradient(circle,rgba(232,180,188,.25) 1.4px,transparent 2px) 13px 13px/26px 26px;
+  --shadow:0 18px 40px -22px rgba(85,127,174,.5);
+}
+[data-theme="chocolate"]{ /* C · Chocolate vintage */
+  --bg:#f4ebdd; --bg2:#eadbc4; --band:#4a2e20; --band-ink:#f4e6d2;
+  --ink:#3b2418; --muted:#7d5e4b; --accent:#5a3825; --accent2:#c48b8b; --soft:#e8cfc4;
+  --metal:#c2a06a; --line:#d8c2a3; --card:#fbf4e8; --btn:#4a2e20; --btn-ink:#f8ecd9;
+  --f-display:"Bodoni Moda",Georgia,serif; --f-script:"Italianno",cursive;
+  --orn:"꩜"; --orn2:"✦";
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow:0 18px 40px -20px rgba(59,36,24,.5);
+}
+[data-theme="pink"]{ /* D · Rosa boutique (extra) */
+  --bg:#fff7f8; --bg2:#fbe3e8; --band:#f4c6d0; --band-ink:#6b1e2e;
+  --ink:#6b1e2e; --muted:#a2606e; --accent:#8c2a3d; --accent2:#d98fa0; --soft:#f9d6de;
+  --metal:#d8b4a0; --line:#f2cbd3; --card:#fff; --btn:#8c2a3d; --btn-ink:#fff;
+  --f-display:"Playfair Display",Georgia,serif; --f-script:"Great Vibes",cursive;
+  --orn:"୨୧"; --orn2:"♡";
+  --pattern:repeating-linear-gradient(90deg,rgba(217,143,160,.10) 0 14px,transparent 14px 28px);
+  --shadow:0 18px 40px -22px rgba(140,42,61,.4);
+}
+[data-theme="dark"]{ /* E · Coquette oscuro (extra) */
+  --bg:#141012; --bg2:#1e1418; --band:#4a0e1b; --band-ink:#f1dfe3;
+  --ink:#f1dfe3; --muted:#b99aa2; --accent:#c98a96; --accent2:#c98a96; --soft:#2b1a20;
+  --metal:#c0c4cc; --line:#3a262d; --card:#1b1215; --btn:#6b1424; --btn-ink:#f9e9ec;
+  --f-display:"Cormorant Garamond",Georgia,serif; --f-script:"Pinyon Script",cursive;
+  --orn:"✦"; --orn2:"♡";
+  --pattern:radial-gradient(circle at 1px 1px,rgba(192,196,204,.08) 1px,transparent 1.5px) 0 0/22px 22px;
+  --shadow:0 20px 44px -20px rgba(0,0,0,.8);
+}
+
+/* ============ 2. BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-body);font-weight:300;color:var(--ink);background:var(--bg);background-image:var(--pattern);
+  line-height:1.6;-webkit-font-smoothing:antialiased;transition:background-color .6s var(--ease),color .6s var(--ease);overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+section{position:relative;padding:clamp(32px,4.5vw,60px) 0}
+.script{font-family:var(--f-script);font-weight:400;line-height:1}
+::selection{background:var(--accent2);color:#fff}
+
+/* títulos con composición decorativa */
+.eyebrow{display:inline-flex;align-items:center;gap:.7em;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before,.eyebrow::after{content:var(--orn2);color:var(--accent2);letter-spacing:0;font-size:1rem}
+.title{font-family:var(--f-display);font-weight:400;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.05;margin:.25em 0 .2em;letter-spacing:-.01em}
+.title,.title em{color:var(--title,var(--accent))}
+.title em{font-style:italic}
+.title .sym{color:var(--accent2);font-size:.6em;vertical-align:.25em;display:inline-block;animation:twinkle 3.2s ease-in-out infinite}
+.title .sym:last-child{animation-delay:1.6s}
+.head{text-align:center;margin-bottom:clamp(20px,3vw,36px)}
+.head p{max-width:520px;margin:.5em auto 0;color:var(--muted)}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--accent2);padding:8px 0}
+.divider::before,.divider::after{content:"";height:1px;width:min(220px,28vw);background:linear-gradient(90deg,transparent,var(--accent2))}
+.divider::after{transform:scaleX(-1)}
+.divider .ic{width:46px;height:34px;color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:1em 2.1em;border-radius:999px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);
+  font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s}
+.btn::after{content:"♡";font-size:1rem;letter-spacing:0;transition:transform .4s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:hover::after{transform:scale(1.3) rotate(-12deg)}
+.btn--ghost{background:transparent;color:var(--btn)}
+[data-theme="dark"] .btn--ghost{color:var(--ink);border-color:var(--accent2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,.card:focus-visible{outline:2px dashed var(--accent2);outline-offset:4px}
+
+.float{position:absolute;pointer-events:none;color:var(--accent2);animation:float 7s ease-in-out infinite;z-index:3}
+.spark{position:absolute;pointer-events:none;color:var(--metal);animation:twinkle 2.8s ease-in-out infinite;z-index:3}
+.spark svg,.float svg{width:100%;height:100%;display:block}
+.bow{color:var(--accent);filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.bow-swing{animation:swing 4s ease-in-out infinite;transform-origin:50% 40%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7) rotate(20deg)}}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1}}
+
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ============ 4. HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .6s}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;border:0;background:none;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:8px 0;justify-self:start}
+.menu-btn .lines{display:grid;gap:5px;width:22px}
+.menu-btn .lines i{height:1.4px;background:currentColor;border-radius:2px;transition:width .35s var(--ease)}
+.menu-btn .lines i:nth-child(2){width:70%}
+.menu-btn:hover .lines i{width:100%}
+.logo{text-align:center;line-height:1}
+.logo .name{font-family:var(--f-display);font-size:clamp(2rem,3vw,2.6rem);font-style:italic;color:var(--accent);letter-spacing:.02em;position:relative}
+.logo .name::before,.logo .name::after{content:"✦";font-style:normal;font-size:.4em;color:var(--metal);position:absolute;top:.15em}
+.logo .name::before{left:-1.1em;animation:twinkle 3s infinite}
+.logo .name::after{right:-1.1em;animation:twinkle 3s 1.5s infinite}
+.logo small{display:block;font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);margin-top:4px;padding-left:.5em}
+.icons{display:flex;justify-content:flex-end;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid transparent;background:transparent;display:grid;place-items:center;position:relative;transition:border-color .3s,background .3s}
+.icon-btn:hover{border-color:var(--line);background:var(--soft)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.icon-btn .count{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:9px;background:var(--accent2);color:#fff;font-size:.6rem;display:grid;place-items:center;font-weight:500}
+
+/* ============ 5. SIDEBAR DESPLEGABLE ============ */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(30,15,20,.35);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.sidebar{position:fixed;z-index:80;top:0;left:0;bottom:0;width:min(360px,88vw);background:var(--bg);background-image:var(--pattern);border-right:1px solid var(--line);
+  transform:translateX(-102%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s;display:flex;flex-direction:column;padding:26px 30px 30px;overflow-y:auto;box-shadow:var(--shadow)}
+.drawer-open .overlay{opacity:1;visibility:visible}
+.drawer-open .sidebar{transform:none;visibility:visible}
+.sidebar .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.sidebar .top .logo{text-align:left}
+.sidebar .top .logo .name::before{display:none}
+.sidebar .top .logo small{padding-left:0}
+.sidebar .close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.1rem;transition:transform .35s var(--ease)}
+.sidebar .close:hover{transform:rotate(90deg)}
+.sidebar h5{font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:22px 0 8px}
+.sidebar h5::before{content:"✦  ";color:var(--accent2)}
+.sidebar ul{list-style:none;margin:0;padding:0}
+.sidebar li a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line);font-family:var(--f-display);font-size:1.3rem;transition:padding .35s var(--ease),color .3s}
+.sidebar li a::before{content:"";width:.95em;height:.95em;flex:none;background:var(--accent2);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.sidebar li:nth-child(4n+1) a{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 12.5c0-1 1.6-1 1.6.2 0 1.6-2.4 2.1-3.4.8-1.4-1.8.2-4.6 2.6-4.4 3 .2 4.4 3.6 2.8 6.1-1.9 3-6.4 3-8.2-.1C5.3 11.6 7.6 6.6 12 6.4c4.6-.2 7.8 4 6.6 8.3'/%3E%3C/svg%3E")}
+.sidebar li:nth-child(4n+2) a{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z'/%3E%3C/svg%3E")}
+.sidebar li:nth-child(4n+3) a{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 2.9 6.5 7.1.7-5.3 4.7 1.5 7L12 17.3 5.8 20.9l1.5-7L2 9.2l7.1-.7Z'/%3E%3C/svg%3E")}
+.sidebar li:nth-child(4n) a{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z'/%3E%3Ccircle cx='20' cy='4' r='1.6'/%3E%3Ccircle cx='4' cy='20' r='1.2'/%3E%3C/svg%3E")}
+.sidebar li a::after{content:"✧";margin-left:auto;color:var(--accent2);font-size:.9rem;opacity:0;transform:translateX(-8px);transition:.35s var(--ease)}
+.sidebar li a:hover{padding-left:12px;color:var(--accent)}
+.sidebar li a:hover::after{opacity:1;transform:none}
+.sidebar .side-bow{width:90px;height:64px;margin:30px auto 0;display:block;flex:none}
+.sidebar .side-foot{margin-top:auto;padding-top:24px;font-size:.78rem;color:var(--muted);text-align:center}
+.drawer-open .sidebar li{animation:rise .5s var(--ease) both}
+.drawer-open .sidebar li:nth-child(2){animation-delay:.05s}.drawer-open .sidebar li:nth-child(3){animation-delay:.1s}
+.drawer-open .sidebar li:nth-child(4){animation-delay:.15s}.drawer-open .sidebar li:nth-child(5){animation-delay:.2s}
+.drawer-open .sidebar li:nth-child(6){animation-delay:.25s}.drawer-open .sidebar li:nth-child(7){animation-delay:.3s}
+
+/* ============ 6. CARRUSEL DE INICIO ============ */
+.hero{padding:clamp(16px,2.5vw,28px) 0 clamp(8px,1.5vw,16px)}
+.hero .wrap{width:min(1560px,96vw)}
+.slider{position:relative;height:clamp(500px,46vw,580px);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.slide.on{opacity:1;visibility:visible;z-index:1}
+.slide:nth-child(1){--sb:var(--band);--si:var(--band-ink)}
+.slide:nth-child(2){--sb:var(--accent2);--si:var(--ink)}
+.slide:nth-child(3){--sb:var(--soft);--si:var(--ink)}
+[data-theme="dark"] .slide:nth-child(2){--si:#1b1215}
+.panel{background:var(--sb);color:var(--si);padding:clamp(28px,5vw,68px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:background .6s}
+.panel::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--si) 35%,transparent)}
+.panel::after{content:var(--orn) " " var(--orn2) " " var(--orn);position:absolute;left:clamp(28px,5vw,68px);top:28px;letter-spacing:.4em;opacity:.7;font-size:.9rem}
+.panel .kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.panel h1,.panel h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1;margin:.2em 0 .3em;letter-spacing:-.02em}
+.panel h1 .script,.panel h2 .script{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:400;font-size:.56em;letter-spacing:.02em;margin-bottom:.12em;opacity:.85}
+.panel p{max-width:380px;margin:0 0 1.8em;opacity:.9}
+.panel .btn{background:var(--si);color:var(--sb);border-color:var(--si);align-self:flex-start}
+.slide.on .panel>*{animation:rise .9s var(--ease) both}
+.slide.on .panel>*:nth-child(2){animation-delay:.1s}.slide.on .panel>*:nth-child(3){animation-delay:.2s}.slide.on .panel>*:nth-child(4){animation-delay:.3s}
+.pics{position:relative;background:var(--bg2);overflow:hidden;transition:background .6s}
+.pics::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:15%;top:12%;border-radius:50%;background:var(--soft);opacity:.8}
+.pics img{position:absolute;object-fit:cover;box-shadow:var(--shadow);border:6px solid var(--card)}
+.pics .p1{left:7%;top:8%;width:50%;height:84%;border-radius:999px 999px 22px 22px}
+.pics .p2{right:6%;top:9%;width:36%;aspect-ratio:1;border-radius:50%}
+.pics .p3{right:9%;bottom:8%;width:32%;aspect-ratio:4/5;border-radius:18px;transform:rotate(4deg)}
+.slide.on .pics img{animation:pop 1.1s var(--ease) both}
+.slide.on .pics .p2{animation-delay:.15s}.slide.on .pics .p3{animation-delay:.3s}
+.pics .bow{position:absolute;width:86px;height:62px;left:calc(32% - 43px);top:calc(8% - 26px);z-index:2}
+.slider-ui{position:absolute;z-index:5;left:clamp(28px,5vw,68px);bottom:26px;display:flex;gap:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid currentColor;background:transparent;padding:0;transition:width .4s var(--ease),background .3s,border-radius .4s;color:var(--slider-ink,#fff)}
+.dot[aria-current="true"]{width:28px;border-radius:99px;background:currentColor}
+.arrows{position:absolute;z-index:5;right:22px;bottom:22px;display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--accent);box-shadow:var(--shadow);font-size:1.1rem;transition:transform .3s}
+.arrows button:hover{transform:scale(1.08)}
+
+/* ============ 7. TARJETAS DE PRODUCTO (crossfade) ============ */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.card{position:relative;background:var(--card);border-radius:var(--radius);padding:10px 10px 18px;border:1px solid var(--line);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .6s,border-color .6s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:calc(var(--radius) - 6px);overflow:hidden;background:linear-gradient(135deg,var(--soft),var(--bg2))}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .7s var(--ease)}
+.frame .b{opacity:0}
+/* "zoom": la primera foto es un acercamiento de la misma foto (piezas sin foto suelta) */
+.frame .a.zoom{transform:scale(1.9);transform-origin:var(--o,50% 50%)}
+@media (hover:hover){
+  .card:hover .a,.card:focus-visible .a{opacity:0}
+  .card:hover .b,.card:focus-visible .b{opacity:1;transform:scale(1.045)}
+}
+.tag{position:absolute;top:22px;left:22px;z-index:3;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px 5px;border-radius:99px;background:var(--accent);color:var(--btn-ink);font-weight:500;box-shadow:0 4px 12px -4px rgba(0,0,0,.25)}
+.tag--new{background:var(--card);color:var(--accent);border:1px solid var(--accent2)}
+.tag--fav{background:var(--accent2);color:#fff}
+.tag--just{background:var(--soft);color:var(--ink);border:1px dashed var(--accent2)}
+.tag--ltd{background:var(--ink);color:var(--bg);border-radius:4px;letter-spacing:.24em}
+[data-theme="blue"] .tag:not(.tag--new):not(.tag--just):not(.tag--ltd),
+[data-theme="dark"] .tag:not(.tag--new):not(.tag--just):not(.tag--ltd){background:var(--btn)}
+.card::before,.card::after{content:"♡";position:absolute;z-index:3;font-size:.9rem;color:var(--accent2);transition:transform .4s var(--ease);border-radius:50%;display:grid;place-items:center}
+.card::before{top:-9px;right:-6px;background:var(--bg);width:22px;height:22px}
+.card::after{content:var(--orn2);bottom:-8px;left:-5px;font-size:.75rem;background:var(--bg);width:20px;height:20px}
+.alt .card::before,.alt .card::after{background:var(--bg2)}
+.card:hover::before{transform:scale(1.35) rotate(-14deg)}
+.card .info{padding:14px 6px 0;text-align:center}
+.card h3{font-family:var(--f-display);font-weight:400;font-size:1.18rem;margin:0 0 .35em;line-height:1.2}
+.card .price{margin:0;font-size:.95rem;font-weight:400;letter-spacing:.04em;color:var(--accent)}
+.card .price small{display:block;font-size:.66rem;color:var(--muted);letter-spacing:.08em}
+.card .wish{position:absolute;top:20px;right:20px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--accent);display:grid;place-items:center;font-size:1rem;transition:transform .3s}
+.card .wish:hover{transform:scale(1.15)}
+.card .wish[aria-pressed="true"]{color:#fff;background:var(--accent2)}
+.card .mini-bow{position:absolute;left:50%;top:-14px;width:44px;height:32px;transform:translateX(-50%);z-index:3;opacity:0;transition:opacity .4s,transform .4s var(--ease)}
+.card:hover .mini-bow{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.more{text-align:center;margin-top:clamp(24px,3.5vw,40px)}
+
+/* ============ 9. SECCIONES ============ */
+.alt{background:var(--bg2);transition:background .6s}
+.alt::before{content:"";position:absolute;left:0;right:0;top:-1px;height:28px;background:radial-gradient(circle at 14px 0,var(--bg) 14px,transparent 15px) 0 0/28px 28px repeat-x}
+
+/* ============ 10. FOOTER ============ */
+footer{margin-top:clamp(56px,6vw,80px);background:var(--band);color:var(--band-ink);padding:clamp(48px,6vw,72px) 0 40px;position:relative;transition:background .6s,color .6s}
+footer::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 14px 28px,var(--band) 14px,transparent 15px) 0 0/28px 28px repeat-x}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.foot .logo{text-align:left}
+.foot .logo .name{color:inherit}
+.foot .logo .name::before{display:none}
+.foot .logo small{color:inherit;opacity:.7;padding-left:0}
+.foot p{opacity:.8;font-size:.9rem;max-width:300px}
+.foot h4{font-family:var(--f-display);font-weight:400;font-size:1.25rem;margin:0 0 14px}
+.foot h4::before{content:var(--orn) " ";color:var(--accent2);font-size:.9em}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem;opacity:.85}
+.foot ul a:hover{text-decoration:underline;text-decoration-color:var(--accent2);text-underline-offset:4px}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 35%,transparent);display:grid;place-items:center;transition:background .3s,transform .3s}
+.social a:hover{background:color-mix(in srgb,currentColor 12%,transparent);transform:translateY(-3px)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.foot-bottom{margin-top:56px;padding-top:22px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);display:flex;justify-content:space-between;gap:20px;font-size:.72rem;letter-spacing:.14em;opacity:.75;flex-wrap:wrap}
+footer .bow{position:absolute;top:-58px;left:calc(50% - 60px);width:120px;height:86px;color:var(--accent2)}
+
+
+/* ============ 12. CATÁLOGO, CARRITO Y AVISOS ============ */
+.card .add{margin-top:12px;width:100%;border-radius:999px;border:1px solid var(--accent2);background:transparent;color:var(--accent);padding:.7em 1em;
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.card .add{display:flex;align-items:center;justify-content:center;gap:7px}
+/* desktop: solo el texto largo; en celular: "Agregar" + ícono del carrito */
+.card .add .short,.card .add svg,.card .add .ok,.card .add.done>:not(.ok){display:none}
+.card .add.done .ok{display:inline}
+.card .add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media (max-width:600px){
+  .card .add .long{display:none}
+  .card .add:not(.done) .short,.card .add:not(.done) svg{display:inline-block}
+}
+.card .add:hover,.card .add.done{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.catalog-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vw,32px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{padding:.55em 1.1em;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.74rem;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
+.chips a:hover{border-color:var(--accent2)}
+.chips a[aria-current="page"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{font:inherit;font-size:.82rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.6em 1.1em;min-width:0}
+.tools input{width:min(240px,60vw)}
+.tools input:focus,.tools select:focus{outline:2px dashed var(--accent2);outline-offset:2px}
+.empty{text-align:center;color:var(--muted);padding:40px 0;grid-column:1/-1}
+.empty span{display:block;font-size:2rem;color:var(--accent2)}
+.cart{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--bg);background-image:var(--pattern);border-left:1px solid var(--line);
+  transform:translateX(102%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.cart-open .overlay{opacity:1;visibility:visible}
+.cart-open .cart{transform:none;visibility:visible}
+.cart-top{display:flex;justify-content:space-between;align-items:center;padding:24px 26px 14px;border-bottom:1px dashed var(--line)}
+.cart-top h3{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0;color:var(--title,var(--accent))}
+.cart-top h3 em{font-style:normal;color:var(--accent2);font-size:.7em}
+.cart-items{list-style:none;margin:0;padding:10px 26px;overflow-y:auto;flex:1}
+.cart-items li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-items img{width:64px;height:80px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.cart-items h4{font-family:var(--f-display);font-weight:400;font-size:1rem;margin:0 0 2px}
+.cart-items .unit{font-size:.74rem;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px;background:var(--card)}
+.qty button{width:28px;height:28px;border:0;background:none;color:var(--accent);font-size:1rem}
+.qty span{min-width:22px;text-align:center;font-size:.85rem}
+.cart-items .line{text-align:right;font-size:.9rem;color:var(--accent)}
+.cart-items .rm{display:block;margin:6px 0 0 auto;border:0;background:none;color:var(--muted);font-size:.7rem;text-decoration:underline;text-underline-offset:3px}
+.cart-foot{padding:18px 26px 26px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.cart-foot .total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-display);font-size:1.35rem}
+.cart-foot .cuotas{font-size:.76rem;color:var(--muted);margin:2px 0 16px}
+.cart-foot .btn{width:100%;justify-content:center}
+.cart-foot .btn::after{content:none}
+.cart-foot .clear{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
+.cart-empty{text-align:center;color:var(--muted);padding:50px 10px}
+.cart-empty span{display:block;font-size:2.4rem;color:var(--accent2);margin-bottom:6px}
+.toast{position:fixed;z-index:90;left:50%;bottom:22px;transform:translate(-50%,140%);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);
+  padding:12px 14px 12px 20px;border-radius:999px;font-size:.82rem;box-shadow:var(--shadow);transition:transform .45s var(--ease);width:max-content;max-width:92vw}
+@media (max-width:600px){.toast{border-radius:18px;font-size:.78rem}}
+.toast.show{transform:translate(-50%,0)}
+.toast button{border:0;border-radius:999px;background:var(--accent2);color:#fff;padding:.5em 1em;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+[hidden]{display:none!important}
+
+
+/* paginación */
+.pager{display:flex;justify-content:center;gap:8px;margin-top:clamp(24px,3.5vw,40px)}
+.pager button{min-width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:.85rem}
+.pager button[aria-current="page"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+
+/* tarjetas: precio anterior y nombre como link */
+.card h3 a{color:inherit}
+.card .price s{color:var(--muted);font-size:.8em;margin-left:6px}
+
+/* detalle de producto */
+.crumbs{font-size:.74rem;letter-spacing:.1em;color:var(--muted);margin-bottom:clamp(16px,2.5vw,26px)}
+.crumbs a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.crumbs span{margin:0 .5em;color:var(--accent2)}
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.gallery{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:100px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--soft);opacity:.65;transition:opacity .3s,box-shadow .3s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--accent2)}
+.thumbs img,.main-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .45s var(--ease)}
+.main-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(135deg,var(--soft),var(--bg2))}
+.main-photo img{animation:pop .5s var(--ease)}
+.main-photo .bow{position:absolute;width:70px;height:50px;top:14px;right:14px;z-index:2}
+.pd-info{position:relative}
+.pd-info .tag{position:static;display:inline-block;margin-bottom:14px}
+.pd-info .eyebrow{display:flex}
+.pd-info h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;margin:.25em 0 .35em;color:var(--title,var(--accent))}
+.pd-price{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.pd-price .now{font-family:var(--f-display);font-size:1.9rem;color:var(--accent)}
+.pd-price s{color:var(--muted);font-size:1.05rem}
+.pd-price .off{background:var(--accent2);color:#fff;font-size:.66rem;letter-spacing:.16em;padding:4px 10px;border-radius:99px}
+.pd-cuotas{margin:2px 0 18px;font-size:.82rem;color:var(--muted)}
+.pd-desc{margin:0 0 18px;max-width:480px}
+.pd-meta{display:flex;gap:30px;margin:0 0 22px;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:.86rem}
+.pd-meta dt,.sums dt{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.pd-meta dd,.sums dd{margin:2px 0 0}
+.pd-block{margin-bottom:22px}
+.pd-label{margin:0 0 10px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.pd-label b{font-weight:500;color:var(--ink);letter-spacing:.1em}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--line);padding:0;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-checked="true"]{box-shadow:0 0 0 2px var(--accent)}
+.sw[aria-checked="true"]::after{content:"✦";position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:.8rem;color:var(--accent)}
+.sw small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:.6rem;white-space:nowrap;color:var(--accent2)}
+.pd-buy{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.qty-big{margin-top:0}
+.qty-big button{width:42px;height:42px;font-size:1.2rem}
+.qty-big span{min-width:34px;font-size:1rem}
+.qty button:disabled{opacity:.3;cursor:default}
+.sums{display:flex;gap:28px;margin:0}
+.sums dd{font-family:var(--f-display);font-size:1.25rem;color:var(--accent)}
+.pd-add{width:100%;justify-content:center;padding:1.2em 2em;font-size:.82rem}
+.pd-add::after{content:none}
+.pd-added{height:1.6em;margin:12px 0 0;text-align:center;font-family:var(--f-display);font-style:italic;font-size:1.15rem;color:var(--accent);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
+.pd-added.show{opacity:1;transform:none}
+@media (max-width:860px){
+  .pd{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;position:static}
+  .thumbs{flex-direction:row;order:2}
+  .thumbs button{width:70px}
+}
+
+/* ============ 11. RESPONSIVE ============ */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav{height:68px}
+  .menu-btn .lbl{display:none}
+  .slider{height:720px}
+  .slide{grid-template-columns:1fr;grid-template-rows:330px 1fr}
+  .pics{order:-1}
+  .panel{padding:44px 28px 90px}
+  .panel::after{top:16px;left:28px}
+  .slider-ui{left:28px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .grid{gap:12px}
+  .card{padding:7px 7px 14px}
+  .card h3{font-size:1rem}
+  .tag{top:14px;left:14px;font-size:.5rem;padding:5px 8px 4px;letter-spacing:.12em}
+  .card .wish{top:12px;right:12px;width:30px;height:30px}
+  .icons .icon-btn:first-child{display:none}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SÍMBOLOS SVG REUTILIZABLES ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 100 72">
+    <path fill="currentColor" d="M50 30C37 10 9 3 8 22c-1 17 24 20 42 10Z"/>
+    <path fill="currentColor" d="M50 30C63 10 91 3 92 22c1 17-24 20-42 10Z"/>
+    <path fill="currentColor" opacity=".9" d="M46 34c-5 12-12 24-19 34l9-2 4 6c6-11 9-23 11-36Z"/>
+    <path fill="currentColor" opacity=".9" d="M54 34c5 12 12 24 19 34l-9-2-4 6c-6-11-9-23-11-36Z"/>
+    <path fill="#fff" opacity=".22" d="M18 18c6-5 18 0 26 9-9-4-18-7-26-9Zm64 0c-6-5-18 0-26 9 9-4 18-7 26-9Z"/>
+    <ellipse cx="50" cy="31" rx="7" ry="8" fill="currentColor"/>
+    <ellipse cx="48" cy="28" rx="2.5" ry="3" fill="#fff" opacity=".3"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 5.4 3.3 1.8-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21Z"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <button class="menu-btn" aria-controls="sidebar" aria-expanded="false"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menú</span></button>
+    <a class="logo" href="#inicio" aria-label="Bleu, inicio"><span class="name">Bleu</span><small>bijouterie ♡</small></a>
+    <div class="icons">
+      <button class="icon-btn" aria-label="Buscar" data-search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="icon-btn" aria-label="Favoritos" data-go="#catalogo/favoritos"><svg viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-8.6-8.6C2.2 7.7 4.2 5 7 5c2 0 3.3 1.2 5 3 1.7-1.8 3-3 5-3 2.8 0 4.8 2.7 3.6 5.9-1.6 4.3-8.6 8.6-8.6 8.6Z"/></svg></button>
+      <button class="icon-btn" aria-label="Carrito" data-cart><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SIDEBAR ============ -->
+<div class="overlay" data-close></div>
+<aside class="sidebar" id="sidebar" aria-label="Menú">
+  <div class="top">
+    <a class="logo" href="#inicio" data-close><span class="name">Bleu</span><small>bijouterie ♡</small></a>
+    <button class="close" aria-label="Cerrar menú" data-close>✕</button>
+  </div>
+  <ul class="side-main">
+    <li><a href="#inicio" data-close>Inicio</a></li>
+  </ul>
+  <h5>Categorías</h5>
+  <ul id="side-cats"></ul>
+  <svg class="side-bow bow bow-swing" aria-hidden="true"><use href="#bow"/></svg>
+  <p class="side-foot">˚｡⋆୨୧˚ pequeños detalles ˚୨୧⋆｡˚</p>
+</aside>
+
+<!-- ============ CARRITO ============ -->
+<aside class="cart" id="cart" aria-label="Carrito">
+  <div class="cart-top">
+    <h3>Tu pedido <em>♡</em></h3>
+    <button class="close icon-btn" aria-label="Cerrar carrito" data-close>✕</button>
+  </div>
+  <ul class="cart-items" id="cart-items"></ul>
+  <div class="cart-foot" id="cart-foot">
+    <div class="total"><span>Total</span><span id="cart-total"></span></div>
+    <p class="cuotas" id="cart-cuotas"></p>
+    <button class="btn" id="send">Enviar pedido por WhatsApp</button>
+    <button class="clear" id="clear">Vaciar carrito</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"><span id="toast-msg"></span><button data-cart>Ver carrito</button></div>
+
+<main id="inicio">
+<div id="home">
+
+<!-- ============ CARRUSEL ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="slider" aria-roledescription="carrusel" aria-label="Destacados">
+      <div class="slide on" aria-label="1 de 3">
+        <div class="panel">
+          <span class="kicker">Bijouterie · catálogo</span>
+          <h1><span class="script">pequeños detalles,</span>encanto infinito</h1>
+          <p>Una pequeña joya, una gran historia. Anillos, aritos, collares y más para brillar todos los días.</p>
+          <a class="btn" href="#catalogo">Ver catálogo</a>
+        </div>
+        <div class="pics">
+          <img class="p1" src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=800&q=80&auto=format&fit=crop" alt="Aros colgantes con cristales sobre fondo rosa">
+          <img class="p2" src="https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=500&q=80&auto=format&fit=crop" alt="Anillos dorados en su estuche">
+          <img class="p3" src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?w=500&q=80&auto=format&fit=crop" alt="Aros dorados sobre un espejo antiguo">
+          <svg class="bow bow-swing" aria-hidden="true"><use href="#bow"/></svg>
+          <span class="spark" style="top:6%;right:46%;width:22px;height:22px"><svg><use href="#spark"/></svg></span>
+        </div>
+      </div>
+      <div class="slide" aria-label="2 de 3">
+        <div class="panel">
+          <span class="kicker">✧ Recién llegados</span>
+          <h2><span class="script">nuevos</span>caderines &amp; gamuza</h2>
+          <p>Cadenas finas para la cintura y chokers de gamuza y terciopelo, en dorado y plateado.</p>
+          <a class="btn" href="#nuevos">Ver nuevos</a>
+        </div>
+        <div class="pics">
+          <img class="p1" src="https://images.pexels.com/photos/8182320/pexels-photo-8182320.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caderín de cadena dorada fina" loading="lazy">
+          <img class="p2" src="https://images.unsplash.com/photo-1616837874254-8d5aaa63e273?w=500&q=80&auto=format&fit=crop" alt="Cadena dorada al cuello" loading="lazy">
+          <img class="p3" src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&q=80&auto=format&fit=crop" alt="Cadenas con dijes colgantes" loading="lazy">
+          <svg class="bow bow-swing" aria-hidden="true"><use href="#bow"/></svg>
+        </div>
+      </div>
+      <div class="slide" aria-label="3 de 3">
+        <div class="panel">
+          <span class="kicker">♡ Para combinar</span>
+          <h2><span class="script">anillos</span>para apilar</h2>
+          <p>Finos, brillantes y hechos para usarse juntos. Armá tu combinación.</p>
+          <a class="btn" href="#catalogo/anillos">Ver anillos</a>
+        </div>
+        <div class="pics">
+          <img class="p1" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80&auto=format&fit=crop" alt="Anillo con halo de circones" loading="lazy">
+          <img class="p2" src="https://images.unsplash.com/photo-1561828995-aa79a2db86dd?w=500&q=80&auto=format&fit=crop" alt="Anillos finos dorados" loading="lazy">
+          <img class="p3" src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=500&q=80&auto=format&fit=crop" alt="Anillo flor de cristales violetas" loading="lazy">
+          <svg class="bow bow-swing" aria-hidden="true"><use href="#bow"/></svg>
+        </div>
+      </div>
+      <div class="slider-ui" role="group" aria-label="Elegir diapositiva">
+        <button class="dot" aria-label="Diapositiva 1" aria-current="true"></button>
+        <button class="dot" aria-label="Diapositiva 2"></button>
+        <button class="dot" aria-label="Diapositiva 3"></button>
+      </div>
+      <div class="arrows"><button data-step="-1" aria-label="Anterior">←</button><button data-step="1" aria-label="Siguiente">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÁS ELEGIDOS ============ -->
+<section id="elegidos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Favoritos de todas</span>
+      <h2 class="title"><span class="sym">♡</span> Más <em>elegidos</em> <span class="sym">♡</span></h2>
+    </div>
+    <div class="grid" id="grid-elegidos"></div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg class="ic bow-swing"><use href="#bow"/></svg></div>
+
+<!-- ============ NUEVOS ============ -->
+<section class="alt" id="nuevos">
+  <span class="float" style="top:12%;left:4%;width:30px;height:30px"><svg><use href="#spark"/></svg></span>
+  <span class="float" style="top:18%;right:5%;width:26px;height:26px;animation-delay:2s"><svg><use href="#heart"/></svg></span>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Recién llegados</span>
+      <h2 class="title"><span class="sym">✧</span> <em>Nuevos</em> <span class="sym">✧</span></h2>
+    </div>
+    <div class="grid" id="grid-nuevos"></div>
+    <div class="more reveal"><a class="btn btn--ghost" href="#catalogo">Ver todo el catálogo</a></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ============ CATÁLOGO (se muestra con #catalogo o #catalogo/categoria) ============ -->
+<section id="catalogo" hidden>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title"><span class="sym">୨୧</span> <em id="cat-title">Todo</em> <span class="sym">୨୧</span></h2>
+      <p id="cat-count"></p>
+    </div>
+    <div class="catalog-head">
+      <nav class="chips" id="chips" aria-label="Categorías"></nav>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Buscar… ♡" aria-label="Buscar productos">
+        <select id="order" aria-label="Ordenar">
+          <option value="">Destacados</option>
+          <option value="asc">Menor precio</option>
+          <option value="desc">Mayor precio</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid-catalogo"></div>
+    <nav class="pager" id="pager" aria-label="Páginas"></nav>
+  </div>
+</section>
+
+<!-- ============ DETALLE DE PRODUCTO (#producto/id) ============ -->
+<section id="producto" hidden>
+  <div class="wrap">
+    <nav class="crumbs" id="crumbs" aria-label="Estás en"></nav>
+    <div class="pd">
+      <div class="gallery">
+        <div class="thumbs" id="thumbs" role="group" aria-label="Fotos del producto"></div>
+        <div class="main-photo"><img id="main-photo" src="" alt=""><svg class="bow bow-swing" aria-hidden="true"><use href="#bow"/></svg></div>
+      </div>
+      <div class="pd-info">
+        <span class="tag" id="pd-tag" hidden></span>
+        <a class="eyebrow" id="pd-cat" href="#catalogo"></a>
+        <h1 id="pd-name"></h1>
+        <div class="pd-price"><span class="now" id="pd-price"></span><s id="pd-before" hidden></s><span class="off" id="pd-off" hidden></span></div>
+        <p class="pd-cuotas" id="pd-cuotas"></p>
+        <p class="pd-desc" id="pd-desc"></p>
+        <dl class="pd-meta"><div><dt>Categoría</dt><dd id="pd-meta-cat"></dd></div><div><dt>Material</dt><dd id="pd-mat"></dd></div></dl>
+        <div class="pd-block">
+          <p class="pd-label">Color: <b id="pd-color"></b></p>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Color"></div>
+        </div>
+        <div class="pd-block pd-buy">
+          <div>
+            <p class="pd-label">Cantidad</p>
+            <span class="qty qty-big"><button id="pd-minus" aria-label="Quitar uno">−</button><span id="pd-qty" aria-live="polite">1</span><button id="pd-plus" aria-label="Agregar uno">+</button></span>
+          </div>
+          <dl class="sums"><div><dt>Precio unitario</dt><dd id="pd-unit"></dd></div></dl>
+        </div>
+        <button class="btn pd-add" id="pd-add">♡ Agregar al carrito</button>
+        <p class="pd-added" id="pd-added" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacto">
+  <svg class="bow bow-swing" aria-hidden="true"><use href="#bow"/></svg>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#inicio"><span class="name">Bleu</span><small>bijouterie ♡</small></a>
+        <p>Accesorios delicados para tus pequeños momentos. ୨୧</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.6 2.4 4.3 5 4.5"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11 9.5c2.5-1.5 5 .5 4 3s-3 2.6-4 1.3M11.8 11l-2.3 9"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.5 9c0 3 2.5 5.5 5.5 5.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Categorías</h4>
+        <ul id="foot-cats"></ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul><li><a href="#">Cuidado de tus accesorios</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li>+54 11 5555-0000</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2027 Bleu bijouterie ✦ prototipo visual</span><span>✧ ⋆ ˚｡⋆୨୧˚ ♡ ✦ ❀</span></div>
+  </div>
+</footer>
+
+<script>
+// ============ DATOS DEL CATÁLOGO ============
+// Un producto por línea. a = foto del producto, b = foto puesta (opcional).
+// za / zb: punto del acercamiento ("x% y%") cuando la foto es un zoom de la misma imagen.
+// col: colores disponibles; el primero es el de la foto. x: diferencia de precio por color. antes: precio anterior (tachado).
+const WHATSAPP = '5491155550000'; // número de la tienda, con 549 + característica sin 0 ni 15
+const PER_PAGE = 50;
+const CATS = { anillos: 'Anillos', aritos: 'Aritos', collares: 'Collares', gamuza: 'Collares de gamuza', pulseras: 'Pulseras', caderines: 'Caderines', sets: 'Sets' };
+const TAGS = { best: ['', '♡ Más vendido'], fav: ['tag--fav', 'Favorito'], new: ['tag--new', '✧ Nuevo'], just: ['tag--just', 'Recién llegado'], ltd: ['tag--ltd', 'Edición limitada'] };
+// shortcut: los colores que no son el de la foto se simulan con un filtro CSS sobre la misma imagen; con fotos reales por color, usar `fotos` en el color.
+const COLORES = {
+  dorado:   { n: 'Dorado',   c: 'linear-gradient(135deg,#f6dc8f,#c49a3e)', f: 'sepia(.55) saturate(1.7) hue-rotate(-8deg)' },
+  plateado: { n: 'Plateado', c: 'linear-gradient(135deg,#fafafa,#a6abb2)', f: 'grayscale(1) brightness(1.06) contrast(1.04)' },
+  rose:     { n: 'Oro rosa', c: 'linear-gradient(135deg,#f7d0c2,#c4846f)', f: 'sepia(.35) saturate(1.5) hue-rotate(-28deg)' },
+  negro:    { n: 'Negro',    c: '#211c1d', f: '' },
+  marron:   { n: 'Marrón',   c: '#6b4532', f: 'sepia(.9) saturate(1.2) brightness(1.08)' },
+  bordo:    { n: 'Bordó',    c: '#7a1f33', f: 'sepia(.7) saturate(2.4) hue-rotate(-38deg)' },
+};
+const U = (id, extra = '') => `https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop${extra}`;
+const P = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+const PRODUCTOS = [
+  { id: 'rose-princess', n: 'Anillo Rosé Princess', c: 'anillos', p: 29500, antes: 34500, m: 'Plata 925 con baño de oro rosa', col: ['rose', 'dorado', 'plateado'], d: 'Piedra rosada rectangular rodeada de brillos sobre un aro fino. Delicado y femenino.', a: U('1603561591411-07134e71a2a9'), b: U('1633934542430-0905ccb5f050'), t: 'best', top: 1 },
+  { id: 'flor-cristal', n: 'Anillo Flor de Cristal', c: 'anillos', p: 21500, m: 'Plata 925 y circones', col: ['plateado', 'dorado'], d: 'Pétalos de circones alrededor de una piedra central, para brillar de día y de noche.', a: U('1591209627710-d2427565a41f'), b: U('1633810542706-90e5ff7557be'), t: 'new', nuevo: 1 },
+  { id: 'trio-brillante', n: 'Anillo Trío Brillante', c: 'anillos', p: 34900, m: 'Plata 925 con baño de oro 18k', col: ['dorado', 'plateado', 'rose'], x: { rose: 2000 }, d: 'Tres aros apilables con pavé de circones: usalos juntos o por separado.', a: U('1543294001-f7cd5d7fb516'), b: U('1620656798579-1984d9e87df7', '&h=1125&crop=bottom'), t: 'new', nuevo: 1 },
+  { id: 'solitario-aurora', n: 'Anillo Solitario Aurora', c: 'anillos', p: 24900, antes: 28900, m: 'Plata 925 con baño de oro 18k', col: ['dorado', 'plateado'], d: 'Un solitario de corte esmeralda sobre un aro fino: el clásico que nunca falla.', a: U('1598560917807-1bae44bd2be8'), zb: '40% 60%' },
+  { id: 'halo-noir', n: 'Anillo Halo Noir', c: 'anillos', p: 23900, m: 'Plata 925 y circones', col: ['plateado'], d: 'Circón redondo con doble halo y laterales brillantes.', a: U('1605100804763-247f67b3557e'), zb: '50% 45%' },
+  { id: 'jardin-violeta', n: 'Anillo Jardín Violeta', c: 'anillos', p: 26400, m: 'Plata 925 y cristales', col: ['plateado', 'dorado'], d: 'Una flor de cristales violetas y amarillos para darle color a cualquier look.', a: U('1602751584552-8ba73aad10e1'), zb: '50% 45%' },
+  { id: 'gota-rose', n: 'Aros Gota Rosé', c: 'aritos', p: 18500, m: 'Plata 925 con baño de oro rosa', col: ['rose', 'plateado'], d: 'Colgantes con cristal facetado en forma de gota, ideales para una fiesta.', a: U('1629224316810-9d8805b95e76'), zb: '50% 55%', t: 'fav', top: 1 },
+  { id: 'corazon-azul', n: 'Aros Corazón Azul', c: 'aritos', p: 12400, m: 'Alpaca y cristal', col: ['plateado', 'dorado'], d: 'Corazones de cristal azul sobre gancho. Románticos y livianos.', a: U('1630019852942-f89202989a59'), zb: '50% 55%', t: 'just', nuevo: 1 },
+  { id: 'argollas-mini', n: 'Argollas Mini Rosa', c: 'aritos', p: 11900, m: 'Acero quirúrgico', col: ['dorado', 'plateado'], d: 'Argollas chiquitas para combinar en varios agujeros o usar todos los días.', a: U('1608508644127-ba99d7732fee'), zb: '60% 62%', t: 'just', nuevo: 1 },
+  { id: 'cristal-rosa', n: 'Aros Cristal Rosa', c: 'aritos', p: 22900, m: 'Metal rodinado y cristales', col: ['plateado'], d: 'Aros largos de cristales en cascada para las noches especiales.', a: U('1535632787350-4e68ef0ac584'), zb: '45% 50%' },
+  { id: 'argollas-milano', n: 'Argollas Milano', c: 'aritos', p: 15900, m: 'Acero quirúrgico', col: ['dorado', 'plateado'], x: { plateado: -1000 }, d: 'Argollas gruesas y livianas, con cierre a presión. Un básico con presencia.', a: U('1617038220319-276d3cfab638'), zb: '55% 55%' },
+  { id: 'flor-vintage', n: 'Aros Flor Vintage', c: 'aritos', p: 13900, m: 'Bronce con baño de oro', col: ['dorado'], d: 'Abridores con forma de flor y cristal central, de inspiración antigua.', a: U('1626784215021-2e39ccf971cd'), zb: '50% 50%' },
+  { id: 'perlas-clasico', n: 'Collar Perlas Clásico', c: 'collares', p: 28900, antes: 33900, m: 'Perlas cultivadas y plata 925', col: ['plateado', 'dorado'], x: { dorado: 3000 }, d: 'Una vuelta de perlas parejas con cierre de plata. Atemporal.', a: U('1515562141207-7a88fb7ce338'), b: U('1611085583191-a3b181a88401'), t: 'best', top: 1 },
+  { id: 'corazon-cristal', n: 'Collar Corazón de Cristal', c: 'collares', p: 19800, m: 'Plata 925 y circones', col: ['plateado', 'rose'], d: 'Dije de corazón calado con circones sobre una cadena veneciana fina.', a: U('1588444837495-c6cfeb53f32d'), b: U('1600721391689-2564bb8055de'), t: 'new', top: 1 },
+  { id: 'medalla-sol', n: 'Collar Medalla Sol', c: 'collares', p: 22400, m: 'Acero con baño de oro', col: ['dorado', 'plateado'], d: 'Cadena fina con una medalla de sol grabada.', a: U('1635767798638-3e25273a8236'), b: U('1610694955371-d4a3e0ce4b52'), t: 'ltd', nuevo: 1 },
+  { id: 'luna-turquesa', n: 'Collar Luna y Turquesa', c: 'collares', p: 26500, m: 'Acero con baño de oro', col: ['dorado'], d: 'Dos cadenas en capas: una con media luna y otra con cristal turquesa.', a: U('1599643478518-a784e5dc4c8f'), b: U('1601821765780-754fa98637c1'), t: 'new', nuevo: 1 },
+  { id: 'dijes-colgantes', n: 'Collar Dijes Colgantes', c: 'collares', p: 18900, m: 'Acero quirúrgico', col: ['dorado', 'plateado'], d: 'Cadena fina con dijes colgantes. Elegí tu tono.', a: U('1506630448388-4e683c67ddb0'), b: P(8182308) },
+  { id: 'esmeralda-noche', n: 'Collar Esmeralda Noche', c: 'collares', p: 24900, m: 'Acero con baño de oro', col: ['dorado'], d: 'Cristal verde facetado sobre cadena dorada: un color que enamora.', a: U('1599643477877-530eb83abc8e'), zb: '50% 55%' },
+  { id: 'gamuza-camafeo', n: 'Choker Gamuza Camafeo', c: 'gamuza', p: 14900, m: 'Gamuza y dije de cristal', col: ['negro', 'marron', 'bordo'], d: 'Cinta de gamuza con un camafeo rojo al centro. Ajustable con cadena.', a: P(40300288), za: '42% 46%', t: 'just', top: 1 },
+  { id: 'gamuza-encaje', n: 'Choker Gamuza Encaje', c: 'gamuza', p: 12900, m: 'Gamuza y encaje', col: ['negro', 'bordo'], d: 'Choker de gamuza con flecos de encaje, romántico y un poco dark.', a: U('1675929112281-7fad4e8b0687', '&h=1125&crop=bottom'), za: '50% 0%', t: 'new', nuevo: 1 },
+  { id: 'riviera', n: 'Pulsera Riviera', c: 'pulseras', p: 31900, antes: 37500, m: 'Plata 925 y circones', col: ['plateado', 'dorado'], d: 'Una línea continua de circones engarzados: la pulsera tennis por excelencia.', a: U('1619119069152-a2b331eb392a'), b: U('1596944924616-7b38e7cfac36'), t: 'fav', top: 1 },
+  { id: 'rose-encaje', n: 'Pulsera Rosé Encaje', c: 'pulseras', p: 21900, m: 'Plata 925 con baño de oro rosa', col: ['rose', 'dorado'], d: 'Rígida, con calado tipo encaje y pequeños brillos.', a: U('1611591437281-460bfbe1220a'), b: U('1583292650898-7d22cd27ca6f'), t: 'fav', top: 1 },
+  { id: 'eslabones', n: 'Pulsera Eslabones Dorados', c: 'pulseras', p: 18500, m: 'Acero con baño de oro', col: ['dorado', 'plateado'], d: 'Eslabones gruesos con cierre mosquetón. Fuerte y femenina.', a: U('1602173574767-37ac01994b2a'), zb: '50% 55%' },
+  { id: 'brillo-nocturno', n: 'Pulsera Brillo Nocturno', c: 'pulseras', p: 36500, m: 'Metal rodinado y cristales', col: ['plateado'], d: 'Eslabones de cristales en forma de óvalo para looks de noche.', a: U('1573408301185-9146fe634ad0'), zb: '50% 50%' },
+  { id: 'caderin-fina', n: 'Caderín Cadena Fina', c: 'caderines', p: 16500, m: 'Acero con baño de oro', col: ['dorado', 'plateado'], d: 'Cadena finísima para la cintura con caída en el centro. Regulable.', a: P(8182320), za: '52% 60%', t: 'best', top: 1 },
+  { id: 'joyas-esenciales', n: 'Set Joyas Esenciales', c: 'sets', p: 39900, m: 'Acero quirúrgico', col: ['dorado', 'plateado'], d: 'Argollas, collar y pulsera básicos: el kit para empezar tu colección.', a: U('1606760227091-3dd870d97f1d'), b: U('1611652022419-a9419f74343d'), t: 'ltd', nuevo: 1 },
+  { id: 'anillos-delicados', n: 'Set Anillos Delicados', c: 'sets', p: 27900, m: 'Acero con baño de oro', col: ['dorado', 'rose'], d: 'Cinco anillos finos para combinar en distintos dedos.', a: U('1561828995-aa79a2db86dd'), b: P(8182311) },
+  { id: 'argollas-triple', n: 'Set Argollas Triple', c: 'sets', p: 14500, m: 'Acero con baño de oro', col: ['dorado', 'plateado'], d: 'Tres pares de argollas en distintos tamaños, para armar tu combinación.', a: U('1584302179602-e4c3d3fd629d'), zb: '50% 55%' },
+  { id: 'rubi-imperial', n: 'Set Rubí Imperial', c: 'sets', p: 48900, antes: 56900, m: 'Bronce con baño de oro y cristales', col: ['dorado'], d: 'Collar y aros con cristales rubí: el conjunto para una ocasión única.', a: U('1601121141461-9d6647bca1ed'), zb: '50% 50%' },
+];
+const byId = Object.fromEntries(PRODUCTOS.map(x => [x.id, x]));
+
+// ============ UTILIDADES ============
+const $ = s => document.querySelector(s);
+const money = n => '$ ' + n.toLocaleString('es-AR');
+const cuota = n => money(Math.round(n / 3));
+const plain = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const priceOf = (x, color) => x.p + ((x.x || {})[color] || 0);
+const filterOf = (x, color) => color === x.col[0] ? '' : COLORES[color].f; // el primer color es el de la foto
+// Fotos del producto: vista del accesorio, foto puesta (o entera) y un detalle de cerca.
+function fotos(x) {
+  const list = [{ src: x.a, z: x.za, s: x.za && 1.9 }];
+  if (x.b) list.push({ src: x.b });
+  else if (x.za) list.push({ src: x.a });
+  if (!x.za) list.push({ src: x.a, z: x.zb || '50% 50%', s: 1.8 });
+  return list;
+}
+const fotoStyle = (f, extra = '') => (f.s ? `transform:scale(${f.s});transform-origin:${f.z};` : '') + extra;
+
+// carrito: { "idProducto|color": cantidad }
+let cart = load('bleu-cart', {});
+for (const k of Object.keys(cart)) {
+  const [id, color] = k.split('|'), x = byId[id];
+  if (!x) delete cart[k];
+  else if (!color || !x.col.includes(color)) { const nk = `${id}|${x.col[0]}`; cart[nk] = (cart[nk] || 0) + cart[k]; delete cart[k]; } // carritos viejos sin color
+}
+const favs = new Set(load('bleu-favs', []));
+
+// ============ TARJETAS ============
+function card(x, reveal) {
+  const [cls, label] = TAGS[x.t] || [];
+  const [f1, f2] = fotos(x);
+  const fav = favs.has(x.id);
+  return `<article class="card${reveal ? ' reveal' : ''}" tabindex="0" data-id="${x.id}">
+    ${label ? `<span class="tag ${cls}">${label}</span>` : ''}
+    <button class="wish" aria-label="Guardar en favoritos" aria-pressed="${fav}">${fav ? '♥' : '♡'}</button>
+    <svg class="mini-bow bow" aria-hidden="true"><use href="#bow"/></svg>
+    <div class="frame"><img class="a" style="${fotoStyle(f1)}" src="${f1.src}" alt="${x.n}" loading="lazy"><img class="b" style="${fotoStyle(f2)}" src="${f2.src}" alt="" loading="lazy"></div>
+    <div class="info"><h3><a href="#producto/${x.id}">${x.n}</a></h3><p class="price">${money(x.p)}${x.antes ? `<s>${money(x.antes)}</s>` : ''}<small>3 cuotas de ${cuota(x.p)}</small></p>
+    <button class="add" aria-label="Agregar al carrito"><span class="long">Agregar al carrito</span><span class="short">Agregar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="ok">✓ Agregado</span></button></div>
+  </article>`;
+}
+$('#grid-elegidos').innerHTML = PRODUCTOS.filter(x => x.top).slice(0, 8).map(x => card(x, true)).join('');
+$('#grid-nuevos').innerHTML = PRODUCTOS.filter(x => x.nuevo).slice(0, 8).map(x => card(x, true)).join('');
+
+const catLinks = side => Object.entries(CATS).map(([k, v]) => `<li><a href="#catalogo/${k}"${side ? ' data-close' : ''}>${v}</a></li>`).join('');
+$('#side-cats').innerHTML = catLinks(true);
+$('#foot-cats').innerHTML = catLinks(false);
+
+// ============ VISTA DE CATÁLOGO ============
+const home = $('#home'), catalogo = $('#catalogo'), detalle = $('#producto'), q = $('#q'), order = $('#order');
+let cat = 'todo', page = 1;
+const paginate = (list, n) => list.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+function renderCatalog() {
+  const words = plain(q.value.trim());
+  let list = PRODUCTOS.filter(x => cat === 'todo' || (cat === 'favoritos' ? favs.has(x.id) : x.c === cat))
+                      .filter(x => !words || plain(x.n + ' ' + CATS[x.c]).includes(words));
+  if (order.value) list = [...list].sort((a, b) => order.value === 'asc' ? a.p - b.p : b.p - a.p);
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  page = Math.min(page, pages);
+  $('#cat-title').textContent = cat === 'todo' ? 'Todo el catálogo' : cat === 'favoritos' ? 'Mis favoritos' : CATS[cat];
+  $('#cat-count').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+  $('#chips').innerHTML = [['todo', 'Todo'], ...Object.entries(CATS), ['favoritos', '♡ Favoritos']]
+    .map(([k, v]) => `<a href="#catalogo${k === 'todo' ? '' : '/' + k}"${k === cat ? ' aria-current="page"' : ''}>${v}</a>`).join('');
+  $('#grid-catalogo').innerHTML = list.length ? paginate(list, page).map(x => card(x)).join('')
+    : `<p class="empty"><span>♡</span>${cat === 'favoritos' && !words ? 'Todavía no guardaste favoritos. Tocá el corazón de una pieza para guardarla.' : 'No encontramos piezas con esa búsqueda.'}</p>`;
+  $('#pager').innerHTML = pages < 2 ? '' :
+    `<button data-page="${page - 1}" aria-label="Página anterior"${page === 1 ? ' disabled' : ''}>‹</button>` +
+    Array.from({ length: pages }, (_, i) => `<button data-page="${i + 1}"${i + 1 === page ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('') +
+    `<button data-page="${page + 1}" aria-label="Página siguiente"${page === pages ? ' disabled' : ''}>›</button>`;
+}
+$('#pager').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b && !b.disabled) { page = +b.dataset.page; renderCatalog(); scrollTo(0, 0); } });
+q.addEventListener('input', () => { page = 1; renderCatalog(); });
+order.addEventListener('change', () => { page = 1; renderCatalog(); });
+
+// ============ DETALLE DE PRODUCTO ============
+let pd = null; // { x, color, qty, foto }
+function renderDetail() {
+  const { x, color, qty, foto } = pd, unit = priceOf(x, color), list = fotos(x), filter = filterOf(x, color);
+  const [cls, label] = TAGS[x.t] || [];
+  $('#crumbs').innerHTML = `<a href="#inicio">Inicio</a><span>✦</span><a href="#catalogo/${x.c}">${CATS[x.c]}</a><span>✧</span>${x.n}`;
+  const tag = $('#pd-tag'); tag.hidden = !label; tag.className = `tag ${cls || ''}`; tag.textContent = label || '';
+  $('#pd-cat').textContent = CATS[x.c]; $('#pd-cat').href = `#catalogo/${x.c}`;
+  $('#pd-name').textContent = x.n;
+  $('#pd-price').textContent = money(unit);
+  const before = x.antes && x.antes > unit;
+  $('#pd-before').hidden = $('#pd-off').hidden = !before;
+  if (before) { $('#pd-before').textContent = money(x.antes); $('#pd-off').textContent = `${Math.round((1 - unit / x.antes) * 100)}% off`; }
+  $('#pd-cuotas').textContent = `3 cuotas sin interés de ${cuota(unit)}`;
+  $('#pd-desc').textContent = x.d;
+  $('#pd-meta-cat').textContent = CATS[x.c];
+  $('#pd-mat').textContent = x.m;
+  $('#pd-color').textContent = COLORES[color].n;
+  $('#swatches').innerHTML = x.col.map(k => {
+    const diff = (x.x || {})[k];
+    return `<button class="sw" role="radio" aria-checked="${k === color}" aria-label="${COLORES[k].n}" title="${COLORES[k].n}" data-color="${k}" style="--c:${COLORES[k].c}">${diff ? `<small>${diff > 0 ? '+' : '−'}${money(Math.abs(diff))}</small>` : ''}</button>`;
+  }).join('');
+  const main = $('#main-photo'), f = list[foto];
+  main.src = f.src; main.alt = `${x.n}, ${COLORES[color].n.toLowerCase()}`;
+  main.setAttribute('style', fotoStyle(f, `filter:${filter || 'none'}`));
+  $('#thumbs').innerHTML = list.map((t, i) => `<button data-foto="${i}" aria-label="Foto ${i + 1}" aria-current="${i === foto}"><img src="${t.src}" alt="" style="${fotoStyle(t, `filter:${filter || 'none'}`)}"></button>`).join('');
+  $('#pd-qty').textContent = qty;
+  $('#pd-minus').disabled = qty <= 1;
+  $('#pd-unit').textContent = money(unit);
+}
+$('#swatches').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (b) { pd.color = b.dataset.color; pd.foto = 0; renderDetail(); } });
+$('#swatches').addEventListener('keydown', e => { // flechas para moverse entre colores
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+  e.preventDefault(); const c = pd.x.col; pd.color = c[(c.indexOf(pd.color) + d + c.length) % c.length]; renderDetail();
+  $(`.sw[data-color="${pd.color}"]`).focus();
+});
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('[data-foto]'); if (b) { pd.foto = +b.dataset.foto; renderDetail(); } });
+$('#pd-minus').addEventListener('click', () => { pd.qty = Math.max(1, pd.qty - 1); renderDetail(); });
+$('#pd-plus').addEventListener('click', () => { pd.qty++; renderDetail(); });
+let addedTimer;
+$('#pd-add').addEventListener('click', () => {
+  addToCart(pd.x.id, pd.color, pd.qty);
+  const msg = $('#pd-added'); msg.textContent = '♡ ¡Agregado a tu carrito!'; msg.classList.add('show');
+  clearTimeout(addedTimer); addedTimer = setTimeout(() => msg.classList.remove('show'), 2600);
+});
+
+// ============ RUTAS ============
+function route() {
+  const h = location.hash;
+  const mc = h.match(/^#catalogo(?:\/([a-z]+))?$/), mp = h.match(/^#producto\/([a-z0-9-]+)$/);
+  const prod = mp && byId[mp[1]];
+  home.hidden = !!(mc || prod); catalogo.hidden = !mc; detalle.hidden = !prod;
+  if (mc) {
+    const next = mc[1] && (CATS[mc[1]] || mc[1] === 'favoritos') ? mc[1] : 'todo';
+    if (next !== cat) { q.value = ''; page = 1; }
+    cat = next; renderCatalog(); scrollTo(0, 0);
+  } else if (prod) {
+    pd = { x: prod, color: prod.col[0], qty: 1, foto: 0 }; renderDetail(); scrollTo(0, 0);
+  } else if (h.length > 1) {
+    document.querySelector(h)?.scrollIntoView();
+  }
+}
+addEventListener('hashchange', route);
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => location.hash = b.dataset.go));
+$('[data-search]').addEventListener('click', () => { if (location.hash.startsWith('#catalogo')) renderCatalog(); else location.hash = '#catalogo'; q.focus(); });
+
+// ============ CARRITO ============
+const cartItems = () => Object.entries(cart).map(([key, qty]) => { const [id, color] = key.split('|'), x = byId[id]; return { ...x, key, color, qty, unit: priceOf(x, color) }; });
+const cartTotal = () => cartItems().reduce((t, x) => t + x.unit * x.qty, 0);
+function pedidoTexto(items = cartItems()) {
+  const lines = items.map(x => `• ${x.qty} × ${x.n} (${COLORES[x.color].n}) — ${money(x.unit * x.qty)}`);
+  const total = items.reduce((t, x) => t + x.unit * x.qty, 0);
+  return `¡Hola Bleu! ♡ Quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${money(total)}\n\n¿Me confirman disponibilidad? ¡Gracias!`;
+}
+function renderCart() {
+  save('bleu-cart', cart);
+  const items = cartItems(), units = items.reduce((t, x) => t + x.qty, 0);
+  const badge = $('.icon-btn .count');
+  badge.textContent = units; badge.hidden = !units;
+  $('[data-cart]').setAttribute('aria-label', `Carrito, ${units} ${units === 1 ? 'producto' : 'productos'}`);
+  $('#cart-foot').hidden = !items.length;
+  $('#cart-items').innerHTML = items.length ? items.map(x => `
+    <li data-key="${x.key}">
+      <img src="${x.a}" alt="" style="filter:${filterOf(x, x.color) || 'none'}">
+      <div><h4>${x.n}</h4><span class="unit">${COLORES[x.color].n} · ${money(x.unit)} c/u</span><br>
+        <span class="qty"><button data-q="-1" aria-label="Quitar uno">−</button><span>${x.qty}</span><button data-q="1" aria-label="Agregar uno">+</button></span></div>
+      <div class="line">${money(x.unit * x.qty)}<button class="rm">Quitar</button></div>
+    </li>`).join('')
+    : `<li class="cart-empty" style="display:block"><span>♡</span>Tu carrito está vacío.<br>Elegí tus piezas favoritas del catálogo.</li>`;
+  $('#cart-total').textContent = money(cartTotal());
+  $('#cart-cuotas').textContent = `o 3 cuotas sin interés de ${cuota(cartTotal())}`;
+}
+const setQty = (key, n) => { if (n > 0) cart[key] = n; else delete cart[key]; renderCart(); };
+// mismo producto y mismo color se acumulan; otro color es otra línea
+const addToCart = (id, color, n = 1) => setQty(`${id}|${color}`, (cart[`${id}|${color}`] || 0) + n);
+let toastTimer;
+function toast(msg) {
+  $('#toast-msg').textContent = msg; $('#toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 2600);
+}
+$('#cart-items').addEventListener('click', e => {
+  const key = e.target.closest('li')?.dataset.key; if (!key) return;
+  if (e.target.dataset.q) setQty(key, cart[key] + +e.target.dataset.q);
+  if (e.target.classList.contains('rm')) setQty(key, 0);
+});
+$('#clear').addEventListener('click', () => { cart = {}; renderCart(); });
+$('#send').addEventListener('click', () => {
+  if (!cartTotal()) return;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(pedidoTexto())}`, '_blank', 'noopener');
+});
+
+// ============ PANELES (menú y carrito) ============
+const menuBtn = $('.menu-btn');
+function panel(which) {
+  document.body.classList.toggle('drawer-open', which === 'menu');
+  document.body.classList.toggle('cart-open', which === 'cart');
+  document.body.classList.toggle('locked', !!which);
+  menuBtn.setAttribute('aria-expanded', which === 'menu');
+  if (which) document.querySelector(which === 'menu' ? '.sidebar .close' : '.cart .close').focus();
+}
+menuBtn.addEventListener('click', () => panel('menu'));
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) panel(null);
+  if (e.target.closest('[data-cart]')) { $('#toast').classList.remove('show'); panel('cart'); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') panel(null); });
+
+// ============ TARJETAS: agregar, favorito o abrir el detalle ============
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const id = c.dataset.id;
+  if (e.target.closest('.add')) {
+    addToCart(id, byId[id].col[0]);
+    const btn = e.target.closest('.add'); btn.classList.add('done');
+    setTimeout(() => btn.classList.remove('done'), 1400);
+    toast(`${byId[id].n} se agregó a tu pedido ♡`);
+  } else if (e.target.closest('.wish')) {
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    save('bleu-favs', [...favs]);
+    document.querySelectorAll(`.card[data-id="${id}"] .wish`).forEach(w => { w.setAttribute('aria-pressed', favs.has(id)); w.textContent = favs.has(id) ? '♥' : '♡'; });
+    if (cat === 'favoritos' && !catalogo.hidden) renderCatalog();
+  } else if (!e.target.closest('a')) location.hash = `#producto/${id}`;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList?.contains('card')) location.hash = `#producto/${e.target.dataset.id}`; });
+
+// ============ CARRUSEL: avanza cada 6 s y se pausa con el mouse encima ============
+const slider = $('.slider'), slides = slider.querySelectorAll('.slide'), dots = slider.querySelectorAll('.dot');
+let current = 0, timer;
+function show(i) {
+  current = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle('on', n === current));
+  dots.forEach((d, n) => d.setAttribute('aria-current', n === current));
+  slider.style.setProperty('--slider-ink', getComputedStyle(slides[current].querySelector('.panel')).color);
+}
+const play = () => { clearInterval(timer); timer = setInterval(() => show(current + 1), 6000); };
+dots.forEach((d, n) => d.addEventListener('click', () => { show(n); play(); }));
+slider.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { show(current + +b.dataset.step); play(); }));
+slider.addEventListener('mouseenter', () => clearInterval(timer));
+slider.addEventListener('mouseleave', play);
+show(0); play();
+
+// Si una foto externa falla, se oculta y queda el fondo degradado del marco.
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
+
+// Aparición suave al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+renderCart(); route();
+
+// Autocomprobaciones (si algo falla se ve en la consola del navegador)
+console.assert(money(29500) === '$ 29.500', 'formato de precio');
+console.assert(pedidoTexto([{ n: 'Anillo', color: 'dorado', unit: 1000, qty: 2 }]).includes('• 2 × Anillo (Dorado) — $ 2.000'), 'texto del pedido');
+console.assert(paginate(Array.from({ length: 120 }, (_, i) => i), 3).length === 20 && paginate(Array.from({ length: 120 }, (_, i) => i), 2)[0] === 50, 'paginación');
+console.assert(priceOf(byId['trio-brillante'], 'rose') === 36900 && priceOf(byId['trio-brillante'], 'dorado') === 34900, 'precio por color');
+console.assert(PRODUCTOS.every(x => x.col.every(k => COLORES[k]) && CATS[x.c]), 'colores y categorías válidos');
+</script>
+</body>
+</html>

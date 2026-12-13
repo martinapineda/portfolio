@@ -21,3 +21,12 @@ test('Los proyectos tienen IDs únicos, categorías existentes y fichas completa
     for (const key of ['github', 'documentation']) if (project[key]) assert.match(project[key], /^https?:\/\//);
   }
 });
+
+test('Las capturas y prototipos locales de los proyectos existen', () => {
+  for (const project of data.projects) {
+    for (const key of ['image', 'demo']) {
+      const value = project[key];
+      if (value?.startsWith('./')) assert.ok(fs.existsSync(path.join(root, 'public', value, value.endsWith('/') ? 'index.html' : '')), `Falta ${value}`);
+    }
+  }
+});

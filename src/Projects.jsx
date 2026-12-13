@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import data from './data.js';
 import Icon from './Icon.jsx';
-import { countProjects, pad, safeURL } from './utils.js';
+import { countProjects, localOrWebURL, pad, safeURL } from './utils.js';
 
 const art = {
   enterprise: (
@@ -60,6 +60,7 @@ function ProjectDialog({ project, onClose }) {
   };
   const github = project && safeURL(project.github);
   const documentation = project && safeURL(project.documentation);
+  const demo = project && localOrWebURL(project.demo);
 
   return (
     <dialog className="project-dialog" ref={dialog} aria-labelledby="dialog-title" onClose={onClose} onClick={closeOnBackdrop}>
@@ -82,9 +83,10 @@ function ProjectDialog({ project, onClose }) {
             <Section title="El proceso" full><p>{project.process}</p></Section>
             <Section title="Aprendizajes y resultados" full><p>{project.learnings}</p></Section>
             <div className="dialog-links">
+              {demo && <ExternalLink href={demo} label="Ver prototipo" icon="arrowUpRight" />}
               {github && <ExternalLink href={github} label="Ver repositorio" icon="github" />}
               {documentation && <ExternalLink href={documentation} label="Ver documentación" icon="file" />}
-              {!github && !documentation && <p className="small-label">REPOSITORIO Y DOCUMENTACIÓN: ENLACES POR COMPLETAR</p>}
+              {!demo && !github && !documentation && <p className="small-label">REPOSITORIO Y DOCUMENTACIÓN: ENLACES POR COMPLETAR</p>}
             </div>
           </div>
         </div>
@@ -121,7 +123,9 @@ export default function Projects() {
         <div className={`projects-grid${filter !== 'all' ? ' filtered' : ''}`}>
           {visible.map((project) => (
             <article key={project.id} className={`project-card ${project.featured ? 'featured' : 'compact'}`}>
-              <div className={`project-art ${project.visual}-art`} aria-hidden="true">{art[project.visual]}<span className="art-label">ESQUEMA ILUSTRATIVO / {project.number}</span></div>
+              {project.image
+                ? <div className="project-art has-image"><img className="project-shot" src={project.image} alt={project.imageAlt || ''} loading="lazy" /><span className="art-label">CAPTURA REAL / {project.number}</span></div>
+                : <div className={`project-art ${project.visual}-art`} aria-hidden="true">{art[project.visual]}<span className="art-label">ESQUEMA ILUSTRATIVO / {project.number}</span></div>}
               <div className="project-body">
                 <div className="project-meta"><span className="project-category">{project.categoryLabel}</span>{project.pending && <span className="pending-pill">Por completar</span>}</div>
                 <h3>{project.title}</h3>
