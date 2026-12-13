@@ -4,35 +4,11 @@ import Icon from './Icon.jsx';
 import { countProjects, pad, safeURL } from './utils.js';
 
 const art = {
-  enterprise: (
-    <>
-      <div className="mini-app">
-        <div className="mini-app-bar"><i></i><i></i><i></i><span>GESTIÓN / VISTA CONCEPTUAL</span></div>
-        <div className="mini-app-layout">
-          <div className="mini-sidebar"><b>g / sistema</b><span>↳ General</span><span>Productos</span><span>Clientes</span><span>Proveedores</span><span>Movimientos</span></div>
-          <div className="mini-dashboard">
-            <div className="mini-dashboard-title">Una visión del negocio <span>↗</span></div>
-            <div className="mini-stat-row"><div className="mini-stat">CATÁLOGO<b>Productos</b></div><div className="mini-stat">INVENTARIO<b>Stock</b></div><div className="mini-stat">OPERACIONES<b>Movimientos</b></div></div>
-            <div className="mini-table"><div><span>PRODUCTO</span><span>STOCK</span><span>ESTADO</span></div>{[1, 2, 3, 4].map((row) => <div key={row}><i></i><i></i><i></i></div>)}</div>
-          </div>
-        </div>
-      </div>
-      <div className="mini-float"><Icon name="layers" /> Información conectada</div>
-    </>
-  ),
   analysis: (
     <div className="analysis-diagram">
       <span className="diagram-caption">NECESIDAD → DISEÑO</span>
       <svg viewBox="0 0 190 180"><path d="M94 48v26H42v18M94 74h55v18M42 119v23h52v15M149 119v23H94" /></svg>
       <span className="diagram-box db-one">Requerimiento</span><span className="diagram-box db-two">Caso de uso</span><span className="diagram-box db-three">Proceso</span><span className="diagram-box db-four">Solución</span>
-    </div>
-  ),
-  simulation: (
-    <div className="simulation-graph">
-      <p>EXPLORACIÓN DE ESCENARIOS</p>
-      <svg viewBox="0 0 165 95" fill="none"><path d="M10 5v75h150M10 25h150M10 50h150" stroke="#446067" strokeWidth=".5" /><path d="m10 70 25-5 23-17 23 7 25-18 24-4 25-19" stroke="#90cddc" strokeWidth="1.6" /><path d="m10 69 25-15 23 5 23-20 25 8 24-20 25 5" stroke="#54769f" strokeWidth="1.3" strokeDasharray="3 3" /><circle cx="106" cy="37" r="3" fill="#90cddc" /></svg>
-      <div className="graph-legend"><span>Escenario A</span><span>Escenario B</span></div>
-      <span className="simulation-badge">¿Qué pasaría si…?</span>
     </div>
   ),
 };
@@ -41,7 +17,7 @@ const art = {
 function ProjectAction({ project, onOpen }) {
   if (!project.links) return <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={onOpen}>Explorar proyecto <Icon name="arrowUpRight" /></button>;
   const links = project.links.map((link) => ({ ...link, href: safeURL(link.url) })).filter((link) => link.href);
-  if (!links.length) return <span className="project-open is-pending">Link pendiente <span className="pending-pill">Próximamente</span></span>;
+  if (!links.length) return <span className="project-open is-pending"><span className="pending-pill">Próximamente</span></span>;
   return links.map((link) => <a key={link.href} className="project-open" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}: ${project.title} (se abre en otra pestaña)`}>{link.label} <Icon name="arrowUpRight" /></a>);
 }
 
