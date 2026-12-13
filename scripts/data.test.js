@@ -16,17 +16,14 @@ test('Los proyectos tienen IDs únicos, categorías existentes y fichas completa
   const categories = data.categories.map((category) => category.id);
   for (const project of data.projects) {
     assert.ok(categories.includes(project.category), `Categoría inexistente: ${project.category}`);
+    for (const key of ['id', 'title', 'description']) assert.ok(project[key]?.trim(), `Falta ${key}`);
+    if ('link' in project) {
+      // Tarjetas que llevan a otra página: no tienen ficha.
+      if (project.link) assert.match(project.link, /^https?:\/\//);
+      continue;
+    }
     for (const key of ['id', 'title', 'description', 'problem', 'context', 'process', 'learnings']) assert.ok(project[key]?.trim(), `Falta ${key}`);
     for (const key of ['tags', 'tools', 'responsibilities', 'features']) assert.ok(project[key].length > 0, `Falta ${key}`);
     for (const key of ['github', 'documentation']) if (project[key]) assert.match(project[key], /^https?:\/\//);
-  }
-});
-
-test('Las capturas y prototipos locales de los proyectos existen', () => {
-  for (const project of data.projects) {
-    for (const key of ['image', 'demo']) {
-      const value = project[key];
-      if (value?.startsWith('./')) assert.ok(fs.existsSync(path.join(root, 'public', value, value.endsWith('/') ? 'index.html' : '')), `Falta ${value}`);
-    }
   }
 });

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import data from './data.js';
 import Icon from './Icon.jsx';
-import { countProjects, localOrWebURL, pad, safeURL } from './utils.js';
+import { countProjects, pad, safeURL } from './utils.js';
 
 const art = {
   enterprise: (
@@ -37,6 +37,22 @@ const art = {
   ),
 };
 
+// Ventana de navegador dibujada para las tarjetas que llevan a otra página.
+const BrowserArt = ({ project }) => (
+  <div className="browser-mock">
+    <div className="browser-bar"><i></i><i></i><i></i><span>{safeURL(project.link) ? new URL(project.link).host : 'link pendiente'}</span></div>
+    <div className="browser-body"><svg className="browser-star" viewBox="0 0 100 100"><path d="M50 2 61 37h37L68 59l11 37-29-22-29 22 11-37L2 37h37Z" /></svg><b>{project.title.split(' · ')[0]}</b><span>{project.categoryLabel}</span></div>
+  </div>
+);
+
+// Con `link` la flecha va a la página del proyecto (o queda pendiente); sin `link` abre la ficha.
+function ProjectAction({ project, onOpen }) {
+  if (!('link' in project)) return <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={onOpen}>Explorar proyecto <Icon name="arrowUpRight" /></button>;
+  const href = safeURL(project.link);
+  if (!href) return <span className="project-open is-pending">Link pendiente <span className="pending-pill">Próximamente</span></span>;
+  return <a className="project-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Explorar proyecto: ${project.title} (se abre en otra pestaña)`}>Explorar proyecto <Icon name="arrowUpRight" /></a>;
+}
+
 const Tags = ({ tags }) => <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>;
 const List = ({ items }) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
 const Section = ({ title, full, children }) => <section className={`dialog-section ${full ? 'full' : ''}`}><h3>{title}</h3>{children}</section>;
@@ -60,7 +76,6 @@ function ProjectDialog({ project, onClose }) {
   };
   const github = project && safeURL(project.github);
   const documentation = project && safeURL(project.documentation);
-  const demo = project && localOrWebURL(project.demo);
 
   return (
     <dialog className="project-dialog" ref={dialog} aria-labelledby="dialog-title" onClose={onClose} onClick={closeOnBackdrop}>
@@ -83,10 +98,9 @@ function ProjectDialog({ project, onClose }) {
             <Section title="El proceso" full><p>{project.process}</p></Section>
             <Section title="Aprendizajes y resultados" full><p>{project.learnings}</p></Section>
             <div className="dialog-links">
-              {demo && <ExternalLink href={demo} label="Ver prototipo" icon="arrowUpRight" />}
               {github && <ExternalLink href={github} label="Ver repositorio" icon="github" />}
               {documentation && <ExternalLink href={documentation} label="Ver documentación" icon="file" />}
-              {!demo && !github && !documentation && <p className="small-label">REPOSITORIO Y DOCUMENTACIÓN: ENLACES POR COMPLETAR</p>}
+              {!github && !documentation && <p className="small-label">REPOSITORIO Y DOCUMENTACIÓN: ENLACES POR COMPLETAR</p>}
             </div>
           </div>
         </div>
@@ -123,15 +137,13 @@ export default function Projects() {
         <div className={`projects-grid${filter !== 'all' ? ' filtered' : ''}`}>
           {visible.map((project) => (
             <article key={project.id} className={`project-card ${project.featured ? 'featured' : 'compact'}`}>
-              {project.image
-                ? <div className="project-art has-image"><img className="project-shot" src={project.image} alt={project.imageAlt || ''} loading="lazy" /><span className="art-label">CAPTURA REAL / {project.number}</span></div>
-                : <div className={`project-art ${project.visual}-art`} aria-hidden="true">{art[project.visual]}<span className="art-label">ESQUEMA ILUSTRATIVO / {project.number}</span></div>}
+              <div className={`project-art ${project.visual}-art`} aria-hidden="true">{project.visual === 'browser' ? <BrowserArt project={project} /> : art[project.visual]}<span className="art-label">{project.visual === 'browser' ? 'VISTA PREVIA' : 'ESQUEMA ILUSTRATIVO'} / {project.number}</span></div>
               <div className="project-body">
                 <div className="project-meta"><span className="project-category">{project.categoryLabel}</span>{project.pending && <span className="pending-pill">Por completar</span>}</div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <Tags tags={project.tags} />
-                <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={(event) => open(project, event)}>Explorar proyecto <Icon name="arrowUpRight" /></button>
+                <ProjectAction project={project} onOpen={(event) => open(project, event)} />
               </div>
             </article>
           ))}
