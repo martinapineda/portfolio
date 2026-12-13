@@ -1,91 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import data from './data.js';
 import Icon from './Icon.jsx';
 import { countProjects, pad, safeURL } from './utils.js';
 
-const art = {
-  analysis: (
-    <div className="analysis-diagram">
-      <span className="diagram-caption">NECESIDAD → DISEÑO</span>
-      <svg viewBox="0 0 190 180"><path d="M94 48v26H42v18M94 74h55v18M42 119v23h52v15M149 119v23H94" /></svg>
-      <span className="diagram-box db-one">Requerimiento</span><span className="diagram-box db-two">Caso de uso</span><span className="diagram-box db-three">Proceso</span><span className="diagram-box db-four">Solución</span>
-    </div>
-  ),
-};
-
-// Con `links` la tarjeta lleva a otras páginas (o queda pendiente); sin `links` abre la ficha.
-function ProjectAction({ project, onOpen }) {
-  if (!project.links) return <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={onOpen}>Explorar proyecto <Icon name="arrowUpRight" /></button>;
+// Cada link abre su página en otra pestaña; sin links la tarjeta queda «Próximamente».
+function ProjectLinks({ project }) {
   const links = project.links.map((link) => ({ ...link, href: safeURL(link.url) })).filter((link) => link.href);
   if (!links.length) return <span className="project-open is-pending"><span className="pending-pill">Próximamente</span></span>;
   return links.map((link) => <a key={link.href} className="project-open" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}: ${project.title} (se abre en otra pestaña)`}>{link.label} <Icon name="arrowUpRight" /></a>);
 }
 
-const Tags = ({ tags }) => <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>;
-const List = ({ items }) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
-const Section = ({ title, full, children }) => <section className={`dialog-section ${full ? 'full' : ''}`}><h3>{title}</h3>{children}</section>;
-const ExternalLink = ({ href, label, icon }) => <a className="button button-outline" href={href} target="_blank" rel="noopener noreferrer">{label} <Icon name={icon} /></a>;
-
-function ProjectDialog({ project, onClose }) {
-  const dialog = useRef(null);
-
-  useEffect(() => {
-    if (!project) return;
-    dialog.current.showModal();
-    dialog.current.scrollTop = 0;
-    document.body.classList.add('modal-open');
-    return () => document.body.classList.remove('modal-open');
-  }, [project]);
-
-  const closeOnBackdrop = (event) => {
-    if (event.target !== dialog.current) return;
-    const bounds = dialog.current.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.current.close();
-  };
-  const github = project && safeURL(project.github);
-  const documentation = project && safeURL(project.documentation);
-
-  return (
-    <dialog className="project-dialog" ref={dialog} aria-labelledby="dialog-title" onClose={onClose} onClick={closeOnBackdrop}>
-      <div className="dialog-topbar"><span className="small-label">FICHA DE PROYECTO</span><button className="icon-button" type="button" aria-label="Cerrar detalle del proyecto" onClick={() => dialog.current.close()}><Icon name="close" /></button></div>
-      {project && (
-        <div>
-          <div className="dialog-hero">
-            <div className="dialog-meta"><span className="small-label">{project.number} / {project.type}</span>{project.pending && <span className="pending-pill">Ficha por completar</span>}</div>
-            <h2 id="dialog-title">{project.title}</h2>
-            <p>{project.description}</p>
-            {project.pending && <div className="dialog-notice">Esta ficha contiene campos editables. Los textos entre corchetes deben reemplazarse por información real; no representan experiencia ni resultados acreditados.</div>}
-            <Tags tags={project.tags} />
-          </div>
-          <div className="dialog-sections">
-            <Section title="Contexto y alcance" full><p>{project.context}</p></Section>
-            <Section title="El problema"><p>{project.problem}</p></Section>
-            <Section title="Mi participación"><List items={project.responsibilities} /></Section>
-            <Section title="Herramientas y tecnologías"><List items={project.tools} /></Section>
-            <Section title="Funcionalidades y entregables"><List items={project.features} /></Section>
-            <Section title="El proceso" full><p>{project.process}</p></Section>
-            <Section title="Aprendizajes y resultados" full><p>{project.learnings}</p></Section>
-            <div className="dialog-links">
-              {github && <ExternalLink href={github} label="Ver repositorio" icon="github" />}
-              {documentation && <ExternalLink href={documentation} label="Ver documentación" icon="file" />}
-              {!github && !documentation && <p className="small-label">REPOSITORIO Y DOCUMENTACIÓN: ENLACES POR COMPLETAR</p>}
-            </div>
-          </div>
-        </div>
-      )}
-    </dialog>
-  );
-}
-
 export default function Projects() {
   const [filter, setFilter] = useState('all');
-  const [selected, setSelected] = useState(null);
-  const lastTrigger = useRef(null);
   const visible = data.projects.filter((project) => filter === 'all' || project.category === filter);
   const filters = [{ id: 'all', label: 'Todos' }, ...data.categories];
-
-  const open = (project, event) => { lastTrigger.current = event.currentTarget; setSelected(project); };
-  const close = () => { setSelected(null); lastTrigger.current?.focus({ preventScroll: true }); };
 
   return (
     <section className="projects section-space section-anchor" id="proyectos" aria-labelledby="projects-title">
@@ -102,23 +30,20 @@ export default function Projects() {
           </div>
           <span className="project-counter" aria-live="polite">{countProjects(visible.length)}</span>
         </div>
-        <div className={`projects-grid${filter !== 'all' ? ' filtered' : ''}`}>
+        <div className="projects-grid">
           {visible.map((project) => (
-            <article key={project.id} className={`project-card ${project.featured ? 'featured' : 'compact'}${project.visual ? '' : ' no-art'}`}>
-              {project.visual && <div className={`project-art ${project.visual}-art`} aria-hidden="true">{art[project.visual]}<span className="art-label">ESQUEMA ILUSTRATIVO / {project.number}</span></div>}
+            <article key={project.id} className="project-card">
               <div className="project-body">
-                <div className="project-meta"><span className="project-category">{project.categoryLabel}</span>{project.pending && <span className="pending-pill">Por completar</span>}</div>
+                <div className="project-meta"><span className="project-category">{project.categoryLabel}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <Tags tags={project.tags} />
-                <ProjectAction project={project} onOpen={(event) => open(project, event)} />
+                <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <ProjectLinks project={project} />
               </div>
             </article>
           ))}
         </div>
-        <p className="projects-footnote"><span aria-hidden="true">↳</span> Las fichas señaladas como «Por completar» reservan espacio para información real del proyecto. Los diagramas son ilustrativos.</p>
       </div>
-      <ProjectDialog project={selected} onClose={close} />
     </section>
   );
 }
