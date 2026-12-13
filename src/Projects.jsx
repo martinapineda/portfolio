@@ -37,20 +37,12 @@ const art = {
   ),
 };
 
-// Ventana de navegador dibujada para las tarjetas que llevan a otra página.
-const BrowserArt = ({ project }) => (
-  <div className="browser-mock">
-    <div className="browser-bar"><i></i><i></i><i></i><span>{safeURL(project.link) ? new URL(project.link).host : 'link pendiente'}</span></div>
-    <div className="browser-body"><svg className="browser-star" viewBox="0 0 100 100"><path d="M50 2 61 37h37L68 59l11 37-29-22-29 22 11-37L2 37h37Z" /></svg><b>{project.title.split(' · ')[0]}</b><span>{project.categoryLabel}</span></div>
-  </div>
-);
-
-// Con `link` la flecha va a la página del proyecto (o queda pendiente); sin `link` abre la ficha.
+// Con `links` la tarjeta lleva a otras páginas (o queda pendiente); sin `links` abre la ficha.
 function ProjectAction({ project, onOpen }) {
-  if (!('link' in project)) return <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={onOpen}>Explorar proyecto <Icon name="arrowUpRight" /></button>;
-  const href = safeURL(project.link);
-  if (!href) return <span className="project-open is-pending">Link pendiente <span className="pending-pill">Próximamente</span></span>;
-  return <a className="project-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Explorar proyecto: ${project.title} (se abre en otra pestaña)`}>Explorar proyecto <Icon name="arrowUpRight" /></a>;
+  if (!project.links) return <button className="project-open" type="button" aria-haspopup="dialog" aria-label={`Ver detalle: ${project.title}`} onClick={onOpen}>Explorar proyecto <Icon name="arrowUpRight" /></button>;
+  const links = project.links.map((link) => ({ ...link, href: safeURL(link.url) })).filter((link) => link.href);
+  if (!links.length) return <span className="project-open is-pending">Link pendiente <span className="pending-pill">Próximamente</span></span>;
+  return links.map((link) => <a key={link.href} className="project-open" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}: ${project.title} (se abre en otra pestaña)`}>{link.label} <Icon name="arrowUpRight" /></a>);
 }
 
 const Tags = ({ tags }) => <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>;
@@ -136,8 +128,8 @@ export default function Projects() {
         </div>
         <div className={`projects-grid${filter !== 'all' ? ' filtered' : ''}`}>
           {visible.map((project) => (
-            <article key={project.id} className={`project-card ${project.featured ? 'featured' : 'compact'}`}>
-              <div className={`project-art ${project.visual}-art`} aria-hidden="true">{project.visual === 'browser' ? <BrowserArt project={project} /> : art[project.visual]}<span className="art-label">{project.visual === 'browser' ? 'VISTA PREVIA' : 'ESQUEMA ILUSTRATIVO'} / {project.number}</span></div>
+            <article key={project.id} className={`project-card ${project.featured ? 'featured' : 'compact'}${project.visual ? '' : ' no-art'}`}>
+              {project.visual && <div className={`project-art ${project.visual}-art`} aria-hidden="true">{art[project.visual]}<span className="art-label">ESQUEMA ILUSTRATIVO / {project.number}</span></div>}
               <div className="project-body">
                 <div className="project-meta"><span className="project-category">{project.categoryLabel}</span>{project.pending && <span className="pending-pill">Por completar</span>}</div>
                 <h3>{project.title}</h3>

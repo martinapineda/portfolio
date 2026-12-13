@@ -17,9 +17,9 @@ test('Los proyectos tienen IDs únicos, categorías existentes y fichas completa
   for (const project of data.projects) {
     assert.ok(categories.includes(project.category), `Categoría inexistente: ${project.category}`);
     for (const key of ['id', 'title', 'description']) assert.ok(project[key]?.trim(), `Falta ${key}`);
-    if ('link' in project) {
+    if (project.links) {
       // Tarjetas que llevan a otra página: no tienen ficha.
-      if (project.link) assert.match(project.link, /^https?:\/\//);
+      for (const link of project.links) { assert.ok(link.label?.trim()); assert.match(link.url, /^https:\/\//); }
       continue;
     }
     for (const key of ['id', 'title', 'description', 'problem', 'context', 'process', 'learnings']) assert.ok(project[key]?.trim(), `Falta ${key}`);
