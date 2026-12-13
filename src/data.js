@@ -12,7 +12,7 @@ export default {
     cvIsTemplate: true,
   },
   traits: ["Pensamiento analítico", "Resolución de problemas", "Comunicación", "Trabajo en equipo", "Organización", "Adaptabilidad", "Atención al detalle"],
-  roles: ["Analista Funcional", "Analista de Sistemas", "QA Tester Manual", "Business Analyst", "Project Assistant / Project Coordinator"],
+  roles: ["Analista Funcional", "Analista de Sistemas", "QA Tester Manual", "Business Analyst", "Project Assistant"],
   skills: [
     { number: "01", icon: "workflow", title: "Análisis y diseño", description: "Entender qué se necesita y darle estructura.", items: ["Relevamiento de requerimientos", "Historias de usuario", "Casos de uso", "Diagramas UML", "Modelado de procesos", "Documentación funcional"] },
     { number: "02", icon: "layers", title: "Metodologías y gestión", description: "Ordenar el trabajo y avanzar en equipo.", items: ["Scrum", "Metodologías ágiles", "Gestión de tareas", "Trabajo colaborativo", "Planificación de proyectos"] },

@@ -65,7 +65,10 @@ function Header() {
   );
 }
 
+const FLOW_SECONDS = 6;
+
 function Hero() {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <section className="hero section-anchor" id="inicio" aria-labelledby="hero-title">
       <div className="hero-stars" aria-hidden="true"><Star className="hero-star" /><span className="hero-orbit"><Star className="hero-moon" /></span><Star className="hero-spark spark-one" /><Star className="hero-spark spark-two" /></div>
@@ -83,9 +86,16 @@ function Hero() {
           <p className="opportunity"><span className="status-dot"></span> Buscando mi primera oportunidad en IT</p>
         </div>
         <div className="system-visual" role="img" aria-label="Diagrama conceptual: una necesidad se comprende, se analiza y se transforma en una solución, con personas en el centro.">
-          <div className="visual-topline"><span><i></i> UNA FORMA DE PENSAR</span><span>FIG. 01</span></div>
+          <div className="visual-topline"><span><i></i> UNA FORMA DE PENSAR</span></div>
           <div className="visual-canvas">
-            <svg className="flow-lines" viewBox="0 0 440 420" aria-hidden="true"><path d="M220 82 V150 M220 260 V328 M125 205 H56 V328 H172 M315 205 H384 V82 H268" /><path className="flow-active" d="M220 82 V150 M315 205 H384 V82 H268 M220 260 V328" /><circle cx="220" cy="121" r="3" /><circle cx="384" cy="151" r="3" /><circle cx="220" cy="291" r="3" /></svg>
+            <svg className="flow-lines" viewBox="0 0 440 420" aria-hidden="true"><path d="M220 82 V150 M220 260 V328 M125 205 H56 V328 H172 M315 205 H384 V82 H268" /><path className="flow-path" d="M220 82 V150 M220 260 V328" />{!still && (
+              // Una estrella sale de la necesidad, pasa por las personas (queda oculta detrás del círculo) y llega a la solución.
+              <g className="flow-traveler">
+                <path d={STAR} transform="translate(-9 -9) scale(.18)" />
+                <animateMotion dur={`${FLOW_SECONDS}s`} repeatCount="indefinite" path="M220 82 V328" calcMode="linear" keyTimes="0;0.08;0.3;0.55;0.75;1" keyPoints="0;0;0.276;0.724;1;1" />
+                <animate attributeName="opacity" dur={`${FLOW_SECONDS}s`} repeatCount="indefinite" keyTimes="0;0.06;0.1;0.78;0.9;1" values="0;0;1;1;0;0" />
+              </g>
+            )}</svg>
             <div className="flow-node flow-need"><span className="node-number">01</span><span>Una necesidad</span><span className="node-dots">···</span></div>
             <div className="flow-center"><span className="center-orbit" aria-hidden="true"></span><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="13" r="6" /><path d="M9 33v-4a11 11 0 0 1 22 0v4M5 13a5 5 0 0 0 0 10M35 13a5 5 0 0 1 0 10" /></svg><strong>Las personas,<br />en el centro.</strong></div>
             <div className="flow-note note-left"><span>↳</span> comprender</div>
@@ -155,6 +165,7 @@ function Education() {
             <span className="cv-caption">{profile.cvIsTemplate ? 'PDF · plantilla con datos por completar' : 'PDF · currículum'}</span>
           </div>
           <div className="timeline">
+            <article className="timeline-item"><div className="timeline-dot"></div><p className="small-label">TÍTULO OBTENIDO <span>·</span> 2026</p><h3>Analista de Sistemas</h3><p className="institution">{profile.institution}</p><p>Me recibí a principios de 2026 con un proyecto final de gestión.</p></article>
             <article className="timeline-item"><div className="timeline-dot"></div><p className="small-label">EN CURSO <span>·</span> <span>{profile.educationStart}</span> — Actualidad</p><h3>Ingeniería en Sistemas</h3><p className="institution">{profile.institution}</p><p>Estudiante avanzada. Interés en el análisis y diseño de sistemas, la gestión de proyectos y la calidad de software.</p></article>
             <article className="timeline-item"><div className="timeline-dot hollow"></div><p className="small-label">EXPERIENCIA ACADÉMICA</p><h3>Proyectos y trabajo colaborativo</h3><p>Un espacio para documentar proyectos grupales, materias y actividades relevantes de mi formación.</p><p className="editable-note">[Completar con materia, fecha, rol y contribución real]</p></article>
           </div>
