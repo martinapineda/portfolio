@@ -3,7 +3,7 @@
 export default {
   profile: {
     name: "Martina Pineda",
-    institution: "[Nombre de la institución]",
+    institution: "Universidad Tecnológica Nacional — Villa María",
     educationStart: "[Año de inicio]",
     email: "martii.pineda@gmail.com",
     linkedin: "", // URL completa de tu perfil real.

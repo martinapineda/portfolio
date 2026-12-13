@@ -65,10 +65,7 @@ function Header() {
   );
 }
 
-const FLOW_SECONDS = 6;
-
 function Hero() {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <section className="hero section-anchor" id="inicio" aria-labelledby="hero-title">
       <div className="hero-stars" aria-hidden="true"><Star className="hero-star" /><span className="hero-orbit"><Star className="hero-moon" /></span><Star className="hero-spark spark-one" /><Star className="hero-spark spark-two" /></div>
@@ -77,7 +74,7 @@ function Hero() {
           <p className="eyebrow"><span className="status-dot"></span> PERSONAS. PROCESOS. TECNOLOGÍA.</p>
           <p className="hero-greeting">Hola, soy <span>{profile.name}</span> <span className="greeting-mark" aria-hidden="true">↗</span></p>
           <h1 id="hero-title">Entender el problema.<br />Diseñar la <span className="accent-word">solución<svg viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q172 -3 355 8 M30 17 Q180 7 330 13" /></svg></span>.</h1>
-          <p className="hero-role">Estudiante de Ingeniería en Sistemas <span>|</span> Analista de Sistemas</p>
+          <p className="hero-role">Analista de Sistemas <span>|</span> Estudiante de Ingeniería en Sistemas</p>
           <p className="hero-description">Transformo necesidades en soluciones. Me interesa conectar personas, procesos y tecnología para crear sistemas que realmente aporten valor.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↗</span></a>
@@ -87,22 +84,15 @@ function Hero() {
         </div>
         <div className="system-visual" role="img" aria-label="Diagrama conceptual: una necesidad se comprende, se analiza y se transforma en una solución, con personas en el centro.">
           <div className="visual-topline"><span><i></i> UNA FORMA DE PENSAR</span></div>
-          <div className="visual-canvas">
-            <svg className="flow-lines" viewBox="0 0 440 420" aria-hidden="true"><path d="M220 82 V150 M220 260 V328 M125 205 H56 V328 H172 M315 205 H384 V82 H268" /><path className="flow-path" d="M220 82 V150 M220 260 V328" />{!still && (
-              // Una estrella sale de la necesidad, pasa por las personas (queda oculta detrás del círculo) y llega a la solución.
-              <g className="flow-traveler">
-                <path d={STAR} transform="translate(-9 -9) scale(.18)" />
-                <animateMotion dur={`${FLOW_SECONDS}s`} repeatCount="indefinite" path="M220 82 V328" calcMode="linear" keyTimes="0;0.08;0.3;0.55;0.75;1" keyPoints="0;0;0.276;0.724;1;1" />
-                <animate attributeName="opacity" dur={`${FLOW_SECONDS}s`} repeatCount="indefinite" keyTimes="0;0.06;0.1;0.78;0.9;1" values="0;0;1;1;0;0" />
-              </g>
-            )}</svg>
-            <div className="flow-node flow-need"><span className="node-number">01</span><span>Una necesidad</span><span className="node-dots">···</span></div>
-            <div className="flow-center"><span className="center-orbit" aria-hidden="true"></span><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="13" r="6" /><path d="M9 33v-4a11 11 0 0 1 22 0v4M5 13a5 5 0 0 0 0 10M35 13a5 5 0 0 1 0 10" /></svg><strong>Las personas,<br />en el centro.</strong></div>
-            <div className="flow-note note-left"><span>↳</span> comprender</div>
-            <div className="flow-note note-right">analizar <span>↲</span></div>
-            <div className="flow-node flow-solution"><span className="node-number">02</span><span>Una solución con valor</span><span className="node-check">✓</span></div>
-            <span className="canvas-cross cross-one" aria-hidden="true">+</span><span className="canvas-cross cross-two" aria-hidden="true">+</span>
-          </div>
+          {/* Recorrido de 6 s: la estrella baja por el riel y cada paso se enciende cuando llega (ver .flow-steps en styles.css). */}
+          <ol className="flow-steps">
+            <li className="flow-rail" aria-hidden="true"><Star className="flow-traveler" /></li>
+            <li className="flow-step step-need"><span className="step-marker"><Star /></span><span className="step-text"><span className="node-number">01</span>Una necesidad</span></li>
+            <li className="flow-link"><span aria-hidden="true">↓</span> comprender</li>
+            <li className="flow-step step-people"><span className="step-marker"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="13" r="6" /><path d="M9 33v-4a11 11 0 0 1 22 0v4M5 13a5 5 0 0 0 0 10M35 13a5 5 0 0 1 0 10" /></svg></span><span className="step-text">Las personas, en el centro.</span></li>
+            <li className="flow-link"><span aria-hidden="true">↓</span> analizar</li>
+            <li className="flow-step step-solution"><span className="step-marker"><Star /></span><span className="step-text"><span className="node-number">02</span>Una solución con valor</span><span className="node-check">✓</span></li>
+          </ol>
           <div className="visual-footer"><span className="tiny-square"></span> Del porqué al cómo.<span className="visual-footer-arrow" aria-hidden="true">↗</span></div>
         </div>
       </div>
