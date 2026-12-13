@@ -3,16 +3,18 @@ import data from './data.js';
 import Icon from './Icon.jsx';
 import Projects from './Projects.jsx';
 import Contact from './Contact.jsx';
-import Starfield from './Starfield.jsx';
+import Starfield, { starPath } from './Starfield.jsx';
 import { safeURL } from './utils.js';
 
 const { profile } = data;
+const STAR = starPath(() => 0.5);
+const Star = ({ className }) => <svg className={className} viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg>;
 const navLinks = [['inicio', 'Inicio'], ['proyectos', 'Proyectos'], ['sobre-mi', 'Sobre mí'], ['habilidades', 'Habilidades'], ['formacion', 'Formación']];
 // Solo se permiten PDFs locales o enlaces web; no URLs ejecutables desde los datos.
 const cvUrl = profile.cvUrl && (/^\.?\.?\//.test(profile.cvUrl) || safeURL(profile.cvUrl)) ? profile.cvUrl : './assets/cv.pdf';
 
 function Brand() {
-  return <a className="brand" href="#inicio" aria-label="Ir al inicio"><span className="brand-symbol" aria-hidden="true">✳</span><span>{profile.name}</span><span className="brand-dot">.</span></a>;
+  return <a className="brand" href="#inicio" aria-label="Ir al inicio"><Star className="brand-symbol" /><span>{profile.name}</span><span className="brand-dot">.</span></a>;
 }
 
 function Header() {
@@ -66,7 +68,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero section-anchor" id="inicio" aria-labelledby="hero-title">
-      <div className="planet" aria-hidden="true"><span className="planet-body"></span><span className="planet-ring"></span><span className="moon-orbit"><span className="moon"></span></span></div>
+      <div className="hero-stars" aria-hidden="true"><Star className="hero-star" /><span className="hero-orbit"><Star className="hero-moon" /></span><Star className="hero-spark spark-one" /><Star className="hero-spark spark-two" /></div>
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot"></span> PERSONAS. PROCESOS. TECNOLOGÍA.</p>
@@ -105,7 +107,7 @@ function About() {
       <div className="container">
         <div className="section-kicker"><span>02 / SOBRE MÍ</span><span>CURIOSIDAD + ESTRUCTURA</span></div>
         <div className="about-grid">
-          <div className="about-statement"><h2 id="about-title">Antes de buscar<br />una solución,<br /><em>hago preguntas.</em></h2><div className="about-signature"><span className="brand-symbol" aria-hidden="true">✳</span><span>Una mirada analítica.<br />Una forma humana de trabajar.</span></div></div>
+          <div className="about-statement"><h2 id="about-title">Antes de buscar<br />una solución,<br /><em>hago preguntas.</em></h2><div className="about-signature"><Star className="brand-symbol" /><span>Una mirada analítica.<br />Una forma humana de trabajar.</span></div></div>
           <div className="about-copy">
             <p className="lead">Soy estudiante avanzada de Ingeniería en Sistemas y me interesa entender cómo la tecnología puede responder a necesidades reales.</p>
             <p>Disfruto analizar problemas, ordenar ideas y convertirlas en requerimientos claros. Me interesan el análisis y diseño de sistemas, la documentación funcional y la organización de proyectos con metodologías ágiles.</p>

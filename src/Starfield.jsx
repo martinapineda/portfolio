@@ -1,78 +1,57 @@
-import { useEffect, useRef } from 'react';
+// Estrellas Y2K: figuras planas de cinco puntas, algo irregulares, repartidas por toda la página.
+// Flotan y giran despacio, y se desplazan a distinta velocidad al hacer scroll (--scroll lo pone App).
 
-// Cielo de estrellas en un canvas fijo detrás del contenido: titilan, se desplazan un poco al hacer scroll
-// y cada tanto cruza una estrella fugaz. Con «reducir movimiento» se dibuja una sola vez, quieto.
+// Generador pseudoaleatorio con semilla: la composición es siempre la misma en cada visita.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Puntas de largo y ángulo apenas distintos: eso le da el aire dibujado a mano.
+export function starPath(random = Math.random) {
+  const points = [];
+  for (let i = 0; i < 10; i++) {
+    const outer = i % 2 === 0;
+    const radius = outer ? 50 - random() * 6 : 19 + random() * 5;
+    const angle = (Math.PI / 5) * i - Math.PI / 2 + (random() - 0.5) * 0.12;
+    points.push(`${(50 + radius * Math.cos(angle)).toFixed(1)} ${(50 + radius * Math.sin(angle)).toFixed(1)}`);
+  }
+  return `M${points.join('L')}Z`;
+}
+
+const random = seeded(2000);
+const colors = ['#9db4da', '#7f9fd4', '#b9cbe8', '#5f86c9'];
+const stars = Array.from({ length: 34 }, (_, index) => {
+  const big = index % 7 === 0;
+  return {
+    path: starPath(random),
+    // Alternan lados para dejar libre el centro, donde va el texto.
+    left: index % 2 ? 62 + random() * 42 : -6 + random() * 36,
+    top: (index / 34) * 100 + random() * 2.5,
+    size: big ? 150 + random() * 170 : 18 + random() * 70,
+    rotate: random() * 70 - 35,
+    depth: (big ? 0.12 : 0.02) + random() * 0.18,
+    duration: 9 + random() * 14,
+    delay: -random() * 20,
+    color: colors[index % colors.length],
+    opacity: big ? 0.16 + random() * 0.08 : 0.35 + random() * 0.45,
+  };
+});
+
 export default function Starfield() {
-  const canvas = useRef(null);
-
-  useEffect(() => {
-    const ctx = canvas.current.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let stars = [];
-    let shooting = null;
-    let frame;
-    let width;
-    let height;
-
-    function resize() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.current.width = width * ratio;
-      canvas.current.height = height * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      stars = Array.from({ length: Math.round((width * height) / 5200) }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.2 + 0.25,
-        depth: Math.random() * 0.5 + 0.1,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 1.5 + 0.5,
-        tint: Math.random() < 0.25 ? '160, 205, 255' : '235, 242, 255',
-      }));
-      if (still) draw(0);
-    }
-
-    function draw(time) {
-      ctx.clearRect(0, 0, width, height);
-      const scroll = window.scrollY;
-      for (const star of stars) {
-        const y = (((star.y - scroll * star.depth) % height) + height) % height;
-        const alpha = still ? 0.7 : 0.35 + 0.65 * Math.abs(Math.sin(time / 1000 * star.speed + star.phase));
-        ctx.fillStyle = `rgba(${star.tint}, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(star.x, y, star.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (still) return;
-      if (!shooting && Math.random() < 0.004) shooting = { x: Math.random() * width * 0.7, y: Math.random() * height * 0.4, life: 0 };
-      if (shooting) {
-        const { x, y, life } = shooting;
-        const headX = x + life * 9;
-        const headY = y + life * 4;
-        const gradient = ctx.createLinearGradient(headX - 90, headY - 40, headX, headY);
-        gradient.addColorStop(0, 'rgba(150, 200, 255, 0)');
-        gradient.addColorStop(1, `rgba(220, 238, 255, ${1 - life / 60})`);
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(headX - 90, headY - 40);
-        ctx.lineTo(headX, headY);
-        ctx.stroke();
-        shooting.life += 1;
-        if (shooting.life > 60) shooting = null;
-      }
-      frame = requestAnimationFrame(draw);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    if (!still) frame = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
-
-  return <canvas ref={canvas} className="starfield" aria-hidden="true" />;
+  return (
+    <div className="y2k-stars" aria-hidden="true">
+      {stars.map((star, index) => (
+        <span key={index} className="y2k-star" style={{ left: `${star.left}%`, top: `${star.top}%`, '--depth': star.depth }}>
+          <svg viewBox="0 0 100 100" width={star.size} height={star.size} style={{ '--rotate': `${star.rotate}deg`, animationDuration: `${star.duration}s`, animationDelay: `${star.delay}s`, opacity: star.opacity }}>
+            <path d={star.path} fill={star.color} />
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
 }
